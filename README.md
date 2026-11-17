@@ -298,7 +298,7 @@ Per tenere un post in bozza senza pubblicarlo: `draft: true`. Verrà ignorato da
 
 ## 8. Modificare la scheda MediFlow o la home
 
-La presentazione pubblica di MediFlow è su [Get MediFlow](https://getmediflow.dev). `src/pages/mediflow/index.astro` conserva il redirect. La scheda italiana in home e lo schema «Un nodo, più accessi» sono in `src/pages/index.astro` e `src/components/mediflow/TopologyDiagram.astro`. La scheda indica la 0.9.0 pubblicata e la 0.9.1 in preparazione.
+La presentazione pubblica di MediFlow è su [Get MediFlow](https://getmediflow.dev). `src/pages/mediflow/index.astro` conserva il redirect. La scheda italiana in home è in `src/pages/index.astro`. Lo schema «Un nodo, più accessi» in `src/components/mediflow/TopologyDiagram.astro` resta usato dalla home inglese. La scheda indica la 0.9.0 pubblicata e la 0.9.1 in preparazione.
 
 La home è in `src/pages/index.astro`.
 
