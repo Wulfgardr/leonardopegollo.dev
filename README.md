@@ -200,7 +200,7 @@ Salva. Parte il primo deploy. In 1-2 minuti hai un URL `https://leonardopegollo-
 Apri l'URL `*.pages.dev`. Controlla:
 
 - la home si vede e ha lo stile liquid glass corretto
-- `/mediflow` mostra la scheda pubblica di MediFlow
+- `/mediflow` rimanda alla presentazione pubblica di MediFlow su Get MediFlow
 - `/blog` mostra il post di benvenuto
 - `/rss.xml` apre il feed RSS
 
@@ -298,7 +298,7 @@ Per tenere un post in bozza senza pubblicarlo: `draft: true`. Verrà ignorato da
 
 ## 8. Modificare la scheda MediFlow o la home
 
-La scheda pubblica di MediFlow è in un solo file: `src/pages/mediflow/index.astro`.
+La presentazione pubblica di MediFlow è su [Get MediFlow](https://getmediflow.dev). `src/pages/mediflow/index.astro` conserva il redirect. La scheda italiana in home e lo schema «Un nodo, più accessi» sono in `src/pages/index.astro` e `src/components/mediflow/TopologyDiagram.astro`. La scheda indica la 0.9.0 pubblicata e la 0.9.1 in preparazione.
 
 La home è in `src/pages/index.astro`.
 
