@@ -1,6 +1,5 @@
 ---
 import '~/styles/global.css';
-import { ClientRouter } from 'astro:transitions';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 
@@ -13,14 +12,13 @@ interface Props {
   canonicalPath?: string;
   switchPath?: string;
   description?: string;
-  /** Se true non mostra footer (utile per landing molto pulite). */
-  hideFooter?: boolean;
+  mainClass?: string;
 }
 
 const {
   title,
   description = 'Sito personale di Leonardo Pegollo. Medico di distretto a Milano. Note su sanità territoriale, dati, software clinico locale e tecnologia usata con giudizio.',
-  hideFooter = false,
+  mainClass,
   lang = "it",
   noindex = false,
   alternate,
@@ -46,17 +44,13 @@ const languageSwitchPath = switchPath ?? (lang === 'en' ? '/' : '/en');
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <!-- Enable scroll-reveal only when JS is present, before first paint, so the
-       above-the-fold content is never hidden waiting on the observer. -->
-  <script is:inline>document.documentElement.classList.add('js-reveal');</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#f4efe6" />
+  <meta name="theme-color" content="#fbfcf8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-  <!-- Open Graph -->
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
@@ -64,94 +58,16 @@ const languageSwitchPath = switchPath ?? (lang === 'en' ? '/' : '/en');
   <meta name="twitter:card" content="summary_large_image" />
   {(noindex || import.meta.env.INCLUDE_DRAFTS === "true") && <meta name="robots" content="noindex, nofollow" />}
   {hreflangLinks.map((link) => <link rel="alternate" hreflang={link.lang} href={new URL(link.path, Astro.site).toString()} />)}
-  <ClientRouter />
 </head>
 <body>
-  <a href="#main" class="skip-link">{lang === 'en' ? 'Skip to content' : 'Salta al contenuto'}</a>
-  <div class="shell">
+  <a href="#main" class="salta">{lang === 'en' ? 'Skip to content' : 'Salta al contenuto'}</a>
+  <div class="foglio">
     <Nav lang={lang} switchPath={languageSwitchPath} />
 
-    <main id="main" class="surface">
+    <main id="main" class={mainClass} tabindex="-1">
       <slot />
-      {!hideFooter && <Footer lang={lang} />}
     </main>
+    <Footer lang={lang} />
   </div>
-
-  <script>
-    const applyChromeState = () => {
-      document.body.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
-
-    const setupReveal = () => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
-        return;
-      }
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -44px 0px' });
-
-      document.querySelectorAll('.reveal').forEach((el, index) => {
-        if (el.classList.contains('in')) return;
-        (el as HTMLElement).style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 45}ms`);
-        io.observe(el);
-      });
-    };
-
-    const activateTab = (button: HTMLButtonElement) => {
-      const target = button.dataset.tab;
-      const group = button.closest('.tabs')?.parentElement;
-      if (!target || !group) return;
-      group.querySelectorAll('.tabs button').forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle('active', selected);
-        item.setAttribute('aria-selected', selected ? 'true' : 'false');
-        item.setAttribute('tabindex', selected ? '0' : '-1');
-      });
-      group.querySelectorAll('.panel').forEach((panel) => {
-        panel.classList.toggle('active', (panel as HTMLElement).dataset.panel === target);
-      });
-    };
-
-    const setupTabs = () => {
-      document.querySelectorAll('.tabs button').forEach((button) => {
-        const tab = button as HTMLButtonElement;
-        if (tab.dataset.bound === 'true') return;
-        tab.dataset.bound = 'true';
-        tab.setAttribute('tabindex', tab.classList.contains('active') ? '0' : '-1');
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-          event.preventDefault();
-          const groupTabs = Array.from(tab.closest('.tabs')!.querySelectorAll('button')) as HTMLButtonElement[];
-          const current = groupTabs.indexOf(tab);
-          const next =
-            event.key === 'Home' ? 0 :
-            event.key === 'End' ? groupTabs.length - 1 :
-            event.key === 'ArrowRight' ? (current + 1) % groupTabs.length :
-            (current - 1 + groupTabs.length) % groupTabs.length;
-          groupTabs[next].focus();
-          activateTab(groupTabs[next]);
-        });
-      });
-    };
-
-    const setupPage = () => {
-      applyChromeState();
-      setupReveal();
-      setupTabs();
-    };
-
-    window.addEventListener('scroll', applyChromeState, { passive: true });
-    document.addEventListener('astro:page-load', setupPage);
-    setupPage();
-  </script>
 </body>
 </html>

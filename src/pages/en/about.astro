@@ -8,25 +8,25 @@ import SocialLinks from '~/components/SocialLinks.astro';
   description="Leonardo Pegollo: a district doctor in Milan, community healthcare, complex patients and home care. And a clinical application that wants to stand with the people doing the work."
   alternates={[{ lang: 'it', path: '/about' }, { lang: 'x-default', path: '/about' }]}
   switchPath="/about"
+  mainClass="biografia"
 >
-  <section class="section-top">
-    <div class="wrap-narrow">
-
-      <h1 class="gradient-title">Leonardo Pegollo</h1>
-      <p class="lead">
+  <header class="frontespizio">
+    <h1>Leonardo Pegollo</h1>
+    <div class="presentazione prosa">
+      <p>
         A district doctor in Milan. Community healthcare, complex patients and home
         care. In today's clinical work, data, prevention, proactive care and
         assisted code meet in the same field: not as a separate identity, but as ways
         to reduce friction and hold information, people and decisions together.
       </p>
 
-      <div style="margin-top:22px">
-        <SocialLinks variant="pills" />
-      </div>
+      <SocialLinks />
+    </div>
+  </header>
 
-      <div class="divider"></div>
-
-      <h2>What I do for work</h2>
+  <section class="sezione" aria-labelledby="lavoro">
+    <h2 id="lavoro">What I do for work</h2>
+    <div class="prosa">
       <p>
         I work as a district doctor. I have always worked on <b>community healthcare</b>,
         <b>complex patients</b> and <b>home care</b>: the part of the system where care does
@@ -40,8 +40,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
         processes: finding where a service breaks, understanding who really pays that
         cost, and trying to redesign it before the cost becomes chronic.
       </p>
+    </div>
+  </section>
 
-      <h2>The thing I enjoy most</h2>
+  <section class="sezione" aria-labelledby="interessi">
+    <h2 id="interessi">The thing I enjoy most</h2>
+    <div class="prosa">
       <p>
         I am interested in the point where clinical operations, data and small
         applications can really speak to one another. Thinking about what to do, how
@@ -54,8 +58,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
         them without falling too much in love with the first idea. I do it with myself
         too, and I can describe it from experience.
       </p>
+    </div>
+  </section>
 
-      <h2>Why a website</h2>
+  <section class="sezione" aria-labelledby="sito">
+    <h2 id="sito">Why a website</h2>
+    <div class="prosa">
       <p>
         Because stopping at an application built only "for yourself" would be a shame.
         When you study, you find useful, sometimes wonderful reflections on how
@@ -72,11 +80,15 @@ import SocialLinks from '~/components/SocialLinks.astro';
         Clinical data are not opinions. Topology choices are not matters of style.
         Rules are not obstacles to the product: they are the product.
       </p>
+    </div>
+  </section>
 
-      <h2>What you will find here</h2>
+  <section class="sezione" aria-labelledby="contenuti">
+    <h2 id="contenuti">What you will find here</h2>
+    <div class="prosa">
       <p>
-        For now, the <a href="https://getmediflow.dev/en" class="link-ink">MediFlow presentation</a>.
-        From here on, the <a href="/en/blog" class="link-ink">blog</a> will collect working
+        For now, the <a href="https://getmediflow.dev/en">MediFlow presentation</a>.
+        From here on, the <a href="/en/blog">blog</a> will collect working
         notes on privacy, clinical-app topology, flow governance, participatory
         prototyping, data quality, SISS/FSE integration, and a few freer pieces on how
         community healthcare is studied, decided and sometimes got wrong.
@@ -85,8 +97,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
         No fixed schedule. No clickbait. When I have something to say that stands up
         to rereading, I write it.
       </p>
+    </div>
+  </section>
 
-      <h2>Bounded collaborations</h2>
+  <section class="sezione" aria-labelledby="collaborazioni">
+    <h2 id="collaborazioni">Bounded collaborations</h2>
+    <div class="prosa">
       <p>
         I am interested in bounded collaborations and European roles around AI in
         health and the public sector, especially deployment and evaluation:
@@ -95,44 +111,40 @@ import SocialLinks from '~/components/SocialLinks.astro';
         validated; I am interested in contributing where the work can be defined,
         tested within its scope and handed back with its limits.
       </p>
+    </div>
+  </section>
 
-      <h2>Tools I use</h2>
+  <section class="sezione" aria-labelledby="strumenti">
+    <h2 id="strumenti">Tools I use</h2>
+    <div class="prosa">
       <p>
         SQL, Python and R to read data and put things in order. TypeScript, Astro and
         other web tools when they help. I write code myself and also use modern
         assistants, but with one simple rule: the result must stand up to review and
         serve a purpose. If it only produces volume, I am not interested.
       </p>
+    </div>
+  </section>
 
-      <h2>How to write to me</h2>
+  <section class="sezione" aria-labelledby="scrivermi">
+    <h2 id="scrivermi">How to write to me</h2>
+    <div class="prosa">
       <p>
         Three channels, in decreasing order of formality: email, X, GitHub.
       </p>
-      <div style="margin-top:14px">
-        <SocialLinks variant="pills" />
-      </div>
-      <p style="margin-top:18px">
+      <SocialLinks />
+      <p>
         Get to the point: two lines work as well as twenty, as long as I understand
         what you are looking for. I reply within a few days when I am not caught up
         in day-to-day clinical work.
       </p>
-
-      <div class="divider"></div>
-      <p class="muted" style="font-size:13px">
-        I write this page in the first person and then dry it out a little. If you
-        find an inaccuracy in the professional details, write to me.
-      </p>
-
     </div>
   </section>
+
+  <div class="chiusura">
+    <p>
+      I write this page in the first person and then dry it out a little. If you
+      find an inaccuracy in the professional details, write to me.
+    </p>
+  </div>
 </BaseLayout>
-
-<style>
-  section p:not(.lead):not(.muted){
-    font-family:var(--font-body);
-    font-size:1.02rem;
-    line-height:1.7;
-  }
-
-  h2{ margin-top:40px; }
-</style>

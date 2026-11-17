@@ -7,13 +7,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
   description="Leonardo Pegollo: medico di distretto a Milano, sanità territoriale, pazienti complessi, domiciliarità. E un applicativo clinico che vuole stare dalla parte di chi lavora."
   alternates={[{ lang: 'en', path: '/en/about' }, { lang: 'x-default', path: '/about' }]}
   switchPath="/en/about"
+  mainClass="biografia"
 >
-  <section class="section-top">
-    <div class="wrap-narrow">
-
-      <!-- Intestazione -->
-      <h1 class="gradient-title">Leonardo Pegollo</h1>
-      <p class="lead">
+  <header class="frontespizio">
+    <h1>Leonardo Pegollo</h1>
+    <div class="presentazione prosa">
+      <p>
         Medico di distretto a Milano. Sanità territoriale, pazienti complessi,
         domiciliarità. Nel lavoro clinico di oggi dati, prevenzione, medicina
         d'iniziativa e codice assistito entrano nello stesso campo: non come
@@ -21,14 +20,13 @@ import SocialLinks from '~/components/SocialLinks.astro';
         informazioni, persone, decisioni.
       </p>
 
-      <div style="margin-top:22px">
-        <SocialLinks variant="pills" />
-      </div>
+      <SocialLinks />
+    </div>
+  </header>
 
-      <div class="divider"></div>
-
-      <!-- Cosa faccio -->
-      <h2>Cosa faccio per lavoro</h2>
+  <section class="sezione" aria-labelledby="lavoro">
+    <h2 id="lavoro">Cosa faccio per lavoro</h2>
+    <div class="prosa">
       <p>
         Faccio il medico di distretto. Da sempre lavoro su <b>sanità territoriale</b>,
         <b>pazienti complessi</b> e <b>domiciliarità</b>: la parte di sistema dove la
@@ -42,9 +40,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
         un servizio si rompe, capire chi paga davvero quel costo, provare a
         ridisegnarlo prima che il costo diventi cronico.
       </p>
+    </div>
+  </section>
 
-      <!-- La cosa che mi diverte di più -->
-      <h2>La cosa che mi diverte di più</h2>
+  <section class="sezione" aria-labelledby="interessi">
+    <h2 id="interessi">La cosa che mi diverte di più</h2>
+    <div class="prosa">
       <p>
         Mi interessa il punto in cui operatività clinica, dati e piccoli applicativi
         possono parlarsi davvero. Ragionare su cosa fare, come farlo, e
@@ -57,9 +58,12 @@ import SocialLinks from '~/components/SocialLinks.astro';
         senza innamorarsi troppo dell'idea iniziale. Lo faccio anche con me stesso,
         e lo posso raccontare con cognizione di causa.
       </p>
+    </div>
+  </section>
 
-      <!-- Perché un sito -->
-      <h2>Perché un sito</h2>
+  <section class="sezione" aria-labelledby="sito">
+    <h2 id="sito">Perché un sito</h2>
+    <div class="prosa">
       <p>
         Perché fermarsi a costruire un applicativo solo "per sé" sarebbe un peccato.
         Vorrei provare a scrivere cosa significa fare sanità quando il tempo fra
@@ -67,12 +71,15 @@ import SocialLinks from '~/components/SocialLinks.astro';
         opinioni. Le scelte di topologia non sono dettagli di stile. Le regole non
         sono ostacoli al prodotto: sono il prodotto.
       </p>
+    </div>
+  </section>
 
-      <!-- Cosa troverai qui -->
-      <h2>Cosa troverai qui</h2>
+  <section class="sezione" aria-labelledby="contenuti">
+    <h2 id="contenuti">Cosa troverai qui</h2>
+    <div class="prosa">
       <p>
-        Per ora la <a href="https://getmediflow.dev" class="link-ink">presentazione di MediFlow</a>.
-        Da qui in avanti il <a href="/blog" class="link-ink">blog</a> raccoglierà note di
+        Per ora la <a href="https://getmediflow.dev">presentazione di MediFlow</a>.
+        Da qui in avanti il <a href="/blog">blog</a> raccoglierà note di
         lavoro su privacy, topologia delle app cliniche, governance dei flussi,
         prototipizzazione partecipata, qualità dei dati, integrazione con SISS/FSE,
         e qualche pezzo più libero su come si studia, si decide e si sbaglia in
@@ -82,54 +89,49 @@ import SocialLinks from '~/components/SocialLinks.astro';
         Niente cadenza fissa. Niente clickbait. Quando ho qualcosa da dire che
         regge alla rilettura, lo scrivo.
       </p>
+    </div>
+  </section>
 
-      <!-- Collaborazioni -->
-      <h2>Collaborazioni delimitate</h2>
+  <section class="sezione" aria-labelledby="collaborazioni">
+    <h2 id="collaborazioni">Collaborazioni delimitate</h2>
+    <div class="prosa">
       <p>
         Mi interessano collaborazioni su AI in health e public sector, con problemi
         definiti, fonti tracciabili e criteri di verifica espliciti.
       </p>
+    </div>
+  </section>
 
-      <!-- Strumenti -->
-      <h2>Strumenti che uso</h2>
+  <section class="sezione" aria-labelledby="strumenti">
+    <h2 id="strumenti">Strumenti che uso</h2>
+    <div class="prosa">
       <p>
         SQL, Python e R per leggere dati e fare ordine. TypeScript, Astro e altri
         strumenti web quando serve. In MediFlow progetto, dirigo e rivedo: gran
         parte del codice la scrivono Codex e Claude Code su mie istruzioni.
       </p>
+    </div>
+  </section>
 
-      <!-- Come scrivermi -->
-      <h2>Come scrivermi</h2>
+  <section class="sezione" aria-labelledby="scrivermi">
+    <h2 id="scrivermi">Come scrivermi</h2>
+    <div class="prosa">
       <p>
         Tre canali, in ordine di formalità decrescente: email, X, GitHub.
       </p>
-      <div style="margin-top:14px">
-        <SocialLinks variant="pills" />
-      </div>
-      <p style="margin-top:18px">
+      <SocialLinks />
+      <p>
         Vai dritto al punto: due righe vanno bene quanto venti, basta che si
         capisca cosa cerchi. Rispondo nel giro di pochi giorni quando non sono
         in trincea operativa.
       </p>
-
-      <div class="divider"></div>
-      <p class="muted" style="font-size:13px">
-        Questa pagina è scritta in prima persona da me e poi riasciugata.
-        Se trovi un'inesattezza nei dettagli professionali, scrivimi.
-      </p>
-
     </div>
   </section>
+
+  <div class="chiusura">
+    <p>
+      Questa pagina è scritta in prima persona da me e poi riasciugata.
+      Se trovi un'inesattezza nei dettagli professionali, scrivimi.
+    </p>
+  </div>
 </BaseLayout>
-
-<style>
-  section p:not(.lead):not(.muted){
-    font-family:var(--font-body);
-    font-size:1.02rem;
-    line-height:1.7;
-  }
-
-  /* I link in prosa usano la classe .link-ink globale (single source of truth). */
-
-  h2{ margin-top:40px; }
-</style>
