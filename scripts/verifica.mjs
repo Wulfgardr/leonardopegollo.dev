@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const checkout = fileURLToPath(new URL('../', import.meta.url));
 const fonte = 'd0fc8754704162ff62dae62e89e6db4701f888bc';
 const destinazione = process.argv[2] && resolve(process.argv[2]);
+const percorsiCattura = process.argv.slice(3);
 if (destinazione) await mkdir(destinazione, { recursive: true });
 const playModule = process.env.PLAYWRIGHT_MODULE;
 assert.ok(playModule, 'Indicare PLAYWRIGHT_MODULE con il percorso assoluto di Playwright');
@@ -67,12 +68,37 @@ async function apri(page, origine, percorso) {
   });
 }
 
-function preparaRiferimento() {
+function preparaRiferimento(percorso) {
   const stile = document.createElement('style');
   stile.textContent = '.visually-hidden { display: none !important; } .article .meta { text-transform: none !important; }';
   document.head.append(stile);
   const note = document.querySelector('.notes-home');
   if (note) document.querySelector('.project-home').before(note);
+
+  if (percorso === '/en') {
+    document.querySelector('.project-visual').remove();
+    document.querySelector('.project-head > div').innerHTML = `
+      <p>[Translation pending: summary]</p>
+      <p>[Translation pending: version status]</p>
+      <p>[Translation pending: platforms]</p>
+      <a href="https://getmediflow.dev/en">MediFlow [Translation pending: link text] →</a>`;
+  }
+
+  if (percorso === '/en/about') {
+    const paragrafo = (titolo) =>
+      Array.from(document.querySelectorAll('main h2')).find((h2) => h2.textContent === titolo).nextElementSibling;
+    const testo = (el) => el.textContent.replace(/\s+/gu, ' ').trim();
+    const sito = paragrafo('Why a website');
+    const seguito = sito.nextElementSibling;
+    const introduzione = testo(sito).split(' When you study,')[0];
+    const conclusione = testo(seguito).slice(testo(seguito).indexOf('Clinical data are not opinions.'));
+    sito.textContent = `${introduzione} [Translation pending] ${conclusione}`;
+    seguito.remove();
+
+    paragrafo('Bounded collaborations').textContent = '[Translation pending]';
+    const strumenti = paragrafo('Tools I use');
+    strumenti.textContent = testo(strumenti).split(' I write code myself')[0] + ' [Translation pending]';
+  }
 }
 
 async function leggiPagina(page) {
@@ -303,6 +329,9 @@ try {
   const distFonte = join(temporanea, 'dist');
   const pagine = await elencoPagine(dist);
   assert.deepEqual(pagine, await elencoPagine(distFonte), 'Rotte pubblicate');
+  for (const percorso of percorsiCattura) {
+    assert.ok(pagine.includes(percorso), `Rotta da catturare sconosciuta: ${percorso}`);
+  }
   for (const risorsa of ['rss.xml', 'en/rss.xml', 'sitemap.xml', 'mediflow/index.html']) {
     assert.deepEqual(await readFile(join(dist, risorsa)), await readFile(join(distFonte, risorsa)), risorsa);
   }
@@ -315,7 +344,7 @@ try {
   browser = await chromium.launch({
     channel: 'chrome',
     chromiumSandbox: true,
-    args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking'],
+    args: ['--enable-automation', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking'],
   });
   const cdp = await browser.newBrowserCDPSession();
   const { arguments: argomenti } = await cdp.send('Browser.getBrowserCommandLine');
@@ -339,7 +368,7 @@ try {
       await base.setViewportSize(misura);
       await pagina.setViewportSize(misura);
       await apri(base, confronto.url, percorso);
-      await base.evaluate(preparaRiferimento);
+      await base.evaluate(preparaRiferimento, percorso);
       await apri(pagina, anteprima.url, percorso);
       const atteso = await leggiPagina(base);
       confronta(atteso, await leggiPagina(pagina), percorso);
@@ -367,7 +396,7 @@ try {
       }
 
       await apri(pagina, anteprima.url, percorso);
-      if (destinazione) {
+      if (destinazione && (!percorsiCattura.length || percorsiCattura.includes(percorso))) {
         const nome = percorso === '/' ? 'home' : percorso.replace(/^\//, '').replaceAll('/', '__') + (percorso === '/en' ? '__home' : '');
         const radice = join(destinazione, `${misura.width}x${misura.height}`);
         await mkdir(radice, { recursive: true });
@@ -392,11 +421,40 @@ try {
     await Promise.all([pagina.waitForURL(new URL(arrivo, anteprima.url).href), pagina.keyboard.press('Enter')]);
   }
   annota('Percorso da tastiera riuscito dalla home italiana al blog, alla nota, alla traduzione e alle biografie.');
-  await apri(base, confronto.url, '/about');
-  await base.evaluate(preparaRiferimento);
-  await apri(pagina, anteprima.url, '/about');
-  await controprove(pagina, await leggiPagina(base));
-  annota('Cinque controprove respinte: punteggiatura, titolo nascosto, corsivo, grassetto e destinazione di un link.');
+  for (const percorso of ['/about', '/en/about']) {
+    await apri(base, confronto.url, percorso);
+    await base.evaluate(preparaRiferimento, percorso);
+    await apri(pagina, anteprima.url, percorso);
+    await controprove(pagina, await leggiPagina(base));
+    annota(`Cinque controprove respinte su ${percorso}: punteggiatura, titolo nascosto, corsivo, grassetto e destinazione di un link.`);
+  }
+
+  for (const misura of misure) {
+    await pagina.setViewportSize(misura);
+    await apri(pagina, anteprima.url, '/blog');
+    const sito = pagina.locator('.testata');
+    await sito.hover();
+    assert.equal(await sito.evaluate((el) => getComputedStyle(el).textDecorationLine), 'underline');
+    const riga = pagina.locator('.voce-indice').first();
+    const fondo = await riga.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await riga.hover();
+    assert.notEqual(await riga.evaluate((el) => getComputedStyle(el).backgroundColor), fondo);
+    await riga.click();
+    assert.equal(await pagina.locator('.testatina a[aria-current=location]').getAttribute('href'), '/blog');
+
+    const indice = pagina.locator('.article-index');
+    await indice.locator('summary').focus();
+    await pagina.keyboard.press('Enter');
+    const voce = indice.locator('a[href^="#"]').first();
+    const frammento = await voce.getAttribute('href');
+    await pagina.keyboard.press('Tab');
+    assert.equal(await pagina.locator(':focus-visible').getAttribute('href'), frammento);
+    await pagina.keyboard.press('Enter');
+    await pagina.waitForURL((url) => url.hash === frammento);
+    const posizione = await pagina.locator(frammento).evaluate((el) => el.getBoundingClientRect().top);
+    assert.ok(posizione >= 19 && posizione < misura.height / 2, `Titolo raggiunto dall'indice: ${posizione}px`);
+    annota(`PASS stati dei link e salto dall’indice al titolo · ${misura.width}×${misura.height}`);
+  }
   annota(`PASS ${pagine.length} rotte × ${misure.length} viewport.`);
 } catch (error) {
   annota(error.stack);

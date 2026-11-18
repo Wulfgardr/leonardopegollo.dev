@@ -1,16 +1,12 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import NoteList from '~/components/NoteList.astro';
-import TopologyDiagram from '~/components/mediflow/TopologyDiagram.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.INCLUDE_DRAFTS === 'true' || !post.data.draft) && post.data.lang === 'en')
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-
-const fmt = (date: Date) =>
-  date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <BaseLayout
@@ -58,21 +54,10 @@ const fmt = (date: Date) =>
   <section class="sezione progetto" aria-labelledby="mediflow">
     <h2 id="mediflow">MediFlow</h2>
     <div class="prosa">
-      <p>
-        MediFlow is the open-source practice-management system for outpatient
-        patients. It organises records, therapies, documents, measurements and
-        follow-up activities, with or without artificial intelligence. Version
-        0.8.6 source is published: it covers the local/Headless runtime and localhost UI on Mac; source availability does not establish clinical qualification.
-        AI is optional and external providers are off by default; native apps remain follow-up work. Get MediFlow presents the product,
-        shows how it works and leads
-        from the first reading to the details of coding, interoperability and the
-        Intelligence Fabric.
-      </p>
-      <a class="rimando" href="https://getmediflow.dev/en#versione-086">Explore 0.8.6 →</a>
-    </div>
-    <div class="project-visual">
-      <TopologyDiagram lang="en" />
-      <p class="secondario">General project outline. Version 0.8.6 covers the local/Headless runtime and localhost UI on Mac. Native apps and Mini remain outside this delivery.</p>
+      <p>[Translation pending: summary]</p>
+      <p>[Translation pending: version status]</p>
+      <p>[Translation pending: platforms]</p>
+      <a class="rimando" href="https://getmediflow.dev/en">MediFlow [Translation pending: link text] →</a>
     </div>
   </section>
 </BaseLayout>
