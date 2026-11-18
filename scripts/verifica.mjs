@@ -78,10 +78,10 @@ function preparaRiferimento(percorso) {
   if (percorso === '/en') {
     document.querySelector('.project-visual').remove();
     document.querySelector('.project-head > div').innerHTML = `
-      <p>[Translation pending: summary]</p>
-      <p>[Translation pending: version status]</p>
-      <p>[Translation pending: platforms]</p>
-      <a href="https://getmediflow.dev/en">MediFlow [Translation pending: link text] →</a>`;
+      <p>MediFlow is a free and open-source medical record for outpatient practice and community healthcare. It keeps the archive on your computer and works even without artificial intelligence.</p>
+      <p>Version 0.9.0 is currently available. Version 0.9.1 is in preparation.</p>
+      <p>Version 0.9.1 is planned to include the Web app on Mac, Windows and Linux and a Mac client, which has yet to be tested through its graphical interface.</p>
+      <a href="https://getmediflow.dev/en">Discover MediFlow →</a>`;
   }
 
   if (percorso === '/en/about') {
@@ -92,12 +92,12 @@ function preparaRiferimento(percorso) {
     const seguito = sito.nextElementSibling;
     const introduzione = testo(sito).split(' When you study,')[0];
     const conclusione = testo(seguito).slice(testo(seguito).indexOf('Clinical data are not opinions.'));
-    sito.textContent = `${introduzione} [Translation pending] ${conclusione}`;
+    sito.textContent = `${introduzione} I would like to try to write about what it means to provide healthcare when the time between a question, data and a prototype becomes much shorter. ${conclusione}`;
     seguito.remove();
 
-    paragrafo('Bounded collaborations').textContent = '[Translation pending]';
+    paragrafo('Bounded collaborations').textContent = 'I am interested in collaborations on AI in health and the public sector, with defined problems, traceable sources and explicit criteria for verification.';
     const strumenti = paragrafo('Tools I use');
-    strumenti.textContent = testo(strumenti).split(' I write code myself')[0] + ' [Translation pending]';
+    strumenti.textContent = testo(strumenti).split(' I write code myself')[0] + ' In MediFlow I design, direct and review: Codex and Claude Code write most of the code on my instructions.';
   }
 }
 
