@@ -343,6 +343,15 @@ try {
 
   const distFonte = join(temporanea, 'dist');
   const pagine = await elencoPagine(dist);
+  for (const pagina of pagine) {
+    const html = await readFile(join(dist, pagina, 'index.html'), 'utf8');
+    for (const [, src, alt] of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"[^>]*?\salt="([^"]*)"/g)) {
+      const versione = /^\/images\/mediflow-(\d)(\d)(\d)\//.exec(src);
+      assert.ok(versione, `${pagina}: immagine d’interfaccia senza versione nel percorso: ${src}`);
+      assert.ok(alt.includes(versione.slice(1).join('.')), `${pagina}: l’alt di ${src} deve nominare la versione mostrata`);
+    }
+  }
+  annota('Immagini d’interfaccia: ognuna ha la versione nel percorso e nell’alt.');
   assert.deepEqual(pagine, await elencoPagine(distFonte), 'Rotte pubblicate');
   for (const percorso of percorsiCattura) {
     assert.ok(pagine.includes(percorso), `Rotta da catturare sconosciuta: ${percorso}`);
