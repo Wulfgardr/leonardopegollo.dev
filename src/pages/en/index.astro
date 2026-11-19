@@ -2,6 +2,9 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import NoteList from '~/components/NoteList.astro';
 import { getCollection } from 'astro:content';
+import { testiMediflow } from '~/data/mediflow-testi.mjs';
+
+const mediflow = testiMediflow.en;
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.INCLUDE_DRAFTS === 'true' || !post.data.draft) && post.data.lang === 'en')
@@ -55,8 +58,8 @@ const posts = (await getCollection('blog'))
     <h2 id="mediflow">MediFlow</h2>
     <div class="prosa">
       <p>MediFlow is a free and open-source medical record for outpatient practice and community healthcare. It keeps the archive on your computer and works even without artificial intelligence.</p>
-      <p>Version 0.9.0 is currently available. Version 0.9.1 is in preparation.</p>
-      <p>Version 0.9.1 is planned to include the Web app on Mac, Windows and Linux and a Mac client, which has yet to be tested through its graphical interface.</p>
+      <p>{mediflow.stato}{mediflow.nota && <> <a href={mediflow.nota.url}>{mediflow.nota.testo}</a></>}</p>
+      {mediflow.superfici && <p>{mediflow.superfici}</p>}
       <a class="rimando" href="https://getmediflow.dev/en">Discover MediFlow →</a>
     </div>
   </section>

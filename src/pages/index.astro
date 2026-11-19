@@ -2,6 +2,9 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import NoteList from '~/components/NoteList.astro';
 import { getCollection } from 'astro:content';
+import { testiMediflow } from '~/data/mediflow-testi.mjs';
+
+const mediflow = testiMediflow.it;
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.INCLUDE_DRAFTS === "true" || !post.data.draft) && post.data.lang === "it")
@@ -58,11 +61,8 @@ const posts = (await getCollection('blog'))
         territoriale. Tiene l'archivio sul tuo computer e funziona anche senza
         intelligenza artificiale.
       </p>
-      <p>Oggi è pubblicata la 0.9.0. La 0.9.1 è in preparazione.</p>
-      <p>
-        Per la 0.9.1 sono previsti il Web su Mac, Windows e Linux e un client
-        per Mac, ancora da collaudare nell’uso grafico.
-      </p>
+      <p>{mediflow.stato}{mediflow.nota && <> <a href={mediflow.nota.url}>{mediflow.nota.testo}</a></>}</p>
+      {mediflow.superfici && <p>{mediflow.superfici}</p>}
       <a class="rimando" href="https://getmediflow.dev">Scopri MediFlow →</a>
     </div>
   </section>

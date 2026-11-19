@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { testiMediflow } from '../src/data/mediflow-testi.mjs';
 
 const checkout = fileURLToPath(new URL('../', import.meta.url));
 const fonte = 'd0fc8754704162ff62dae62e89e6db4701f888bc';
@@ -68,7 +69,7 @@ async function apri(page, origine, percorso) {
   });
 }
 
-function preparaRiferimento(percorso) {
+function preparaRiferimento({ percorso, mediflow }) {
   const stile = document.createElement('style');
   stile.textContent = '.visually-hidden { display: none !important; } .article .meta { text-transform: none !important; }';
   document.head.append(stile);
@@ -79,9 +80,23 @@ function preparaRiferimento(percorso) {
     document.querySelector('.project-visual').remove();
     document.querySelector('.project-head > div').innerHTML = `
       <p>MediFlow is a free and open-source medical record for outpatient practice and community healthcare. It keeps the archive on your computer and works even without artificial intelligence.</p>
-      <p>Version 0.9.0 is currently available. Version 0.9.1 is in preparation.</p>
-      <p>Version 0.9.1 is planned to include the Web app on Mac, Windows and Linux and a Mac client, which has yet to be tested through its graphical interface.</p>
+      <p></p>
+      <p></p>
       <a href="https://getmediflow.dev/en">Discover MediFlow →</a>`;
+  }
+
+  if (percorso === '/' || percorso === '/en') {
+    const testi = percorso === '/en' ? mediflow.en : mediflow.it;
+    const [, stato, superfici] = document.querySelectorAll('.project-head > div > p');
+    stato.textContent = testi.stato;
+    if (testi.nota) {
+      const nota = document.createElement('a');
+      nota.href = testi.nota.url;
+      nota.textContent = testi.nota.testo;
+      stato.append(' ', nota);
+    }
+    if (testi.superfici) superfici.textContent = testi.superfici;
+    else superfici.remove();
   }
 
   if (percorso === '/en/about') {
@@ -368,7 +383,7 @@ try {
       await base.setViewportSize(misura);
       await pagina.setViewportSize(misura);
       await apri(base, confronto.url, percorso);
-      await base.evaluate(preparaRiferimento, percorso);
+      await base.evaluate(preparaRiferimento, { percorso, mediflow: testiMediflow });
       await apri(pagina, anteprima.url, percorso);
       const atteso = await leggiPagina(base);
       confronta(atteso, await leggiPagina(pagina), percorso);
@@ -423,7 +438,7 @@ try {
   annota('Percorso da tastiera riuscito dalla home italiana al blog, alla nota, alla traduzione e alle biografie.');
   for (const percorso of ['/about', '/en/about']) {
     await apri(base, confronto.url, percorso);
-    await base.evaluate(preparaRiferimento, percorso);
+    await base.evaluate(preparaRiferimento, { percorso, mediflow: testiMediflow });
     await apri(pagina, anteprima.url, percorso);
     await controprove(pagina, await leggiPagina(base));
     annota(`Cinque controprove respinte su ${percorso}: punteggiatura, titolo nascosto, corsivo, grassetto e destinazione di un link.`);
