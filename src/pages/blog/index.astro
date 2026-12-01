@@ -14,16 +14,20 @@ const posts = (await getCollection('blog'))
   alternates={[{ lang: 'en', path: '/en/blog' }, { lang: 'x-default', path: '/blog' }]}
   switchPath="/en/blog"
 >
-  <header class="frontespizio">
-    <h1 class="titolo-pagina">Una cosa per volta.</h1>
-    <div class="presentazione prosa">
-      <p>Niente cadenza fissa.</p>
-      <p class="rss-line">Iscriviti al <a href="/rss.xml">feed RSS</a> per non perderne uno.</p>
+  <header class="fascia frontespizio">
+    <div class="gabbia griglia-sezione">
+      <h1 class="titolo-pagina">Una cosa per volta.</h1>
+      <div class="presentazione prosa">
+        <p>Niente cadenza fissa.</p>
+        <p class="rss-line">Iscriviti al <a href="/rss.xml">feed RSS</a> per non perderne uno.</p>
+      </div>
     </div>
   </header>
 
-  <div class="indice">
-    {posts.length === 0 && <p class="secondario">Nessun post ancora pubblicato.</p>}
-    <NoteList posts={posts} heading="h2" />
+  <div class="fascia fascia-carta">
+    <div class="gabbia">
+      {posts.length === 0 && <p class="secondario">Nessun post ancora pubblicato.</p>}
+      <NoteList posts={posts} heading="h2" />
+    </div>
   </div>
 </BaseLayout>

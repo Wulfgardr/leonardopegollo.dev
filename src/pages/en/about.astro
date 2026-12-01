@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import SocialLinks from '~/components/SocialLinks.astro';
+
+const sezioni = {
+  lavoro: 'What I do for work',
+  interessi: 'The thing I enjoy most',
+  sito: 'Why a website',
+  contenuti: 'What you will find here',
+  collaborazioni: 'Bounded collaborations',
+  strumenti: 'Tools I use',
+  scrivermi: 'How to write to me',
+};
 ---
 <BaseLayout
   title="About"
@@ -10,124 +20,135 @@ import SocialLinks from '~/components/SocialLinks.astro';
   switchPath="/about"
   mainClass="biografia"
 >
-  <header class="frontespizio">
-    <h1>Leonardo Pegollo</h1>
-    <div class="presentazione prosa">
-      <p>
-        A district doctor in Milan. Community healthcare, complex patients and home
-        care. In today's clinical work, data, prevention, proactive care and
-        assisted code meet in the same field: not as a separate identity, but as ways
-        to reduce friction and hold information, people and decisions together.
-      </p>
+  <header class="fascia frontespizio">
+    <div class="gabbia griglia-sezione">
+      <h1>Leonardo Pegollo</h1>
+      <div class="presentazione prosa">
+        <p>
+          A district doctor in Milan. Community healthcare, complex patients and home
+          care. In today's clinical work, data, prevention, proactive care and
+          assisted code meet in the same field: not as a separate identity, but as ways
+          to reduce friction and hold information, people and decisions together.
+        </p>
 
-      <SocialLinks lang="en" />
+        <SocialLinks lang="en" />
+      </div>
     </div>
   </header>
 
-  <section class="sezione" aria-labelledby="lavoro">
-    <h2 id="lavoro">What I do for work</h2>
-    <div class="prosa">
-      <p>
-        I work as a district doctor. I have always worked on <b>community healthcare</b>,
-        <b>complex patients</b> and <b>home care</b>: the part of the system where care does
-        not end with a prescription, but begins there. It is a profession made of
-        pathways, networks, transitions between hospital and community, and time
-        spent holding together pieces that elsewhere do not speak much to one another.
-      </p>
-      <p>
-        I recently completed a <b>postgraduate programme in health and social-care
-        management</b>. It left me with a particular way of looking at
-        processes: finding where a service breaks, understanding who really pays that
-        cost, and trying to redesign it before the cost becomes chronic.
-      </p>
-    </div>
-  </section>
+  <div class="fascia fascia-carta">
+    <div class="gabbia con-binario">
+      <nav class="binario" aria-label="On this page">
+        {Object.entries(sezioni).map(([id, titolo]) => <a href={`#${id}`}>{titolo}</a>)}
+      </nav>
+      <div class="sezioni-biografia">
+        <section class="sezione" aria-labelledby="lavoro">
+          <h2 id="lavoro">{sezioni.lavoro}</h2>
+          <div class="prosa">
+            <p>
+              I work as a district doctor. I have always worked on <b>community healthcare</b>,
+              <b>complex patients</b> and <b>home care</b>: the part of the system where care does
+              not end with a prescription, but begins there. It is a profession made of
+              pathways, networks, transitions between hospital and community, and time
+              spent holding together pieces that elsewhere do not speak much to one another.
+            </p>
+            <p>
+              I recently completed a <b>postgraduate programme in health and social-care
+              management</b>. It left me with a particular way of looking at
+              processes: finding where a service breaks, understanding who really pays that
+              cost, and trying to redesign it before the cost becomes chronic.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="interessi">
-    <h2 id="interessi">The thing I enjoy most</h2>
-    <div class="prosa">
-      <p>
-        I am interested in the point where clinical operations, data and small
-        applications can really speak to one another. Thinking about what to do, how
-        to do it, and <b>how to make it practical</b>. At first for me. Then, if it works
-        well, for anyone who wants a tool to manage their clinical work.
-      </p>
-      <p>
-        It is also the principle behind good <em>service redesign</em>: build small
-        prototypes, try them with the people who work with them every day, and correct
-        them without falling too much in love with the first idea. I do it with myself
-        too, and I can describe it from experience.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="interessi">
+          <h2 id="interessi">{sezioni.interessi}</h2>
+          <div class="prosa">
+            <p>
+              I am interested in the point where clinical operations, data and small
+              applications can really speak to one another. Thinking about what to do, how
+              to do it, and <b>how to make it practical</b>. At first for me. Then, if it works
+              well, for anyone who wants a tool to manage their clinical work.
+            </p>
+            <p>
+              It is also the principle behind good <em>service redesign</em>: build small
+              prototypes, try them with the people who work with them every day, and correct
+              them without falling too much in love with the first idea. I do it with myself
+              too, and I can describe it from experience.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="sito">
-    <h2 id="sito">Why a website</h2>
-    <div class="prosa">
-      <p>
-        Because stopping at an application built only "for yourself" would be a shame.
-        I would like to try to write about what it means to provide healthcare when the time between a question, data and a prototype becomes much shorter.
-        Clinical data are not opinions. Topology choices are not matters of style.
-        Rules are not obstacles to the product: they are the product.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="sito">
+          <h2 id="sito">{sezioni.sito}</h2>
+          <div class="prosa">
+            <p>
+              Because stopping at an application built only "for yourself" would be a shame.
+              I would like to try to write about what it means to provide healthcare when the time between a question, data and a prototype becomes much shorter.
+              Clinical data are not opinions. Topology choices are not matters of style.
+              Rules are not obstacles to the product: they are the product.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="contenuti">
-    <h2 id="contenuti">What you will find here</h2>
-    <div class="prosa">
-      <p>
-        For now, the <a href="https://getmediflow.dev/en">MediFlow presentation</a>.
-        From here on, the <a href="/en/blog">blog</a> will collect working
-        notes on privacy, clinical-app topology, flow governance, participatory
-        prototyping, data quality, SISS/FSE integration, and a few freer pieces on how
-        community healthcare is studied, decided and sometimes got wrong.
-      </p>
-      <p>
-        No fixed schedule. No clickbait. When I have something to say that stands up
-        to rereading, I write it.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="contenuti">
+          <h2 id="contenuti">{sezioni.contenuti}</h2>
+          <div class="prosa">
+            <p>
+              For now, the <a href="/en/mediflow">MediFlow presentation</a>.
+              From here on, the <a href="/en/blog">blog</a> will collect working
+              notes on privacy, clinical-app topology, flow governance, participatory
+              prototyping, data quality, SISS/FSE integration, and a few freer pieces on how
+              community healthcare is studied, decided and sometimes got wrong.
+            </p>
+            <p>
+              No fixed schedule. No clickbait. When I have something to say that stands up
+              to rereading, I write it.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="collaborazioni">
-    <h2 id="collaborazioni">Bounded collaborations</h2>
-    <div class="prosa">
-      <p>
-        I am interested in collaborations on AI in health and the public sector, with defined problems, traceable sources and explicit criteria for verification.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="collaborazioni">
+          <h2 id="collaborazioni">{sezioni.collaborazioni}</h2>
+          <div class="prosa">
+            <p>
+              I am interested in collaborations on AI in health and the public sector, with defined problems, traceable sources and explicit criteria for verification.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="strumenti">
-    <h2 id="strumenti">Tools I use</h2>
-    <div class="prosa">
-      <p>
-        SQL, Python and R to read data and put things in order. TypeScript, Astro and
-        other web tools when they help. In MediFlow I design, direct and review: Codex and Claude Code write most of the code on my instructions.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="strumenti">
+          <h2 id="strumenti">{sezioni.strumenti}</h2>
+          <div class="prosa">
+            <p>
+              SQL, Python and R to read data and put things in order. TypeScript, Astro and
+              other web tools when they help. In MediFlow I design, direct and review: Codex and Claude Code write most of the code on my instructions.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="scrivermi">
-    <h2 id="scrivermi">How to write to me</h2>
-    <div class="prosa">
-      <p>
-        Three channels, in decreasing order of formality: email, X, GitHub.
-      </p>
-      <SocialLinks lang="en" />
-      <p>
-        Get to the point: two lines work as well as twenty, as long as I understand
-        what you are looking for. I reply within a few days when I am not caught up
-        in day-to-day clinical work.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="scrivermi">
+          <h2 id="scrivermi">{sezioni.scrivermi}</h2>
+          <div class="prosa">
+            <p>
+              Three channels, in decreasing order of formality: email, X, GitHub.
+            </p>
+            <SocialLinks lang="en" />
+            <p>
+              Get to the point: two lines work as well as twenty, as long as I understand
+              what you are looking for. I reply within a few days when I am not caught up
+              in day-to-day clinical work.
+            </p>
+          </div>
+        </section>
 
-  <div class="chiusura">
-    <p>
-      I write this page in the first person and then dry it out a little. If you
-      find an inaccuracy in the professional details, write to me.
-    </p>
+        <div class="chiusura">
+          <p>
+            I write this page in the first person and then dry it out a little. If you
+            find an inaccuracy in the professional details, write to me.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </BaseLayout>

@@ -22,6 +22,7 @@ const {
   canonicalPath = post.data.lang === 'en' ? `/en/blog/${post.id}` : `/blog/${post.id}`,
 } = Astro.props as Props;
 const { Content, headings } = await render(post);
+const sections = headings.filter((heading) => heading.depth === 2);
 const en = post.data.lang === "en";
 const translation = post.data.translation ? (await getCollection("blog")).find(p => p.id === post.data.translation) : undefined;
 const showTranslation = translation && (import.meta.env.DEV || import.meta.env.INCLUDE_DRAFTS === "true" || !translation.data.draft);
@@ -29,6 +30,7 @@ const translationPath = translation
   ? translation.data.lang === 'en' ? `/en/blog/${translation.id}` : `/blog/${translation.id}`
   : undefined;
 const backPath = en ? '/en/blog' : '/blog';
+const switchPath = showTranslation ? translationPath : (en ? '/blog' : '/en/blog');
 const legacyEnglish = en && routePrefix === '/blog';
 const alternates = showTranslation && translationPath
   ? [
@@ -47,13 +49,12 @@ const fmt = (d: Date) =>
   noindex={post.data.draft || legacyEnglish}
   canonicalPath={canonicalPath}
   alternates={alternates}
-  switchPath={translationPath}
+  {switchPath}
 >
-  <div class="lettura">
-    <p><a class="rimando" href={backPath}>← {en ? 'All notes' : 'Tutti i post'}</a></p>
-
-    <article class="article">
-      <header class="frontespizio">
+  <article class="article">
+    <header class="fascia frontespizio">
+      <div class="gabbia">
+        <p><a class="rimando" href={backPath}>← {en ? 'All notes' : 'Tutti i post'}</a></p>
         <div class="meta-nota">
           {post.data.draft ? (en ? "Draft · " : "Bozza · ") : ""}<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fmt(post.data.pubDate)}</time>
           {post.data.updatedDate && <span> · {en ? 'updated' : 'aggiornato'} {fmt(post.data.updatedDate)}</span>}
@@ -61,16 +62,28 @@ const fmt = (d: Date) =>
         </div>
         <h1 class="titolo-pagina">{post.data.title}</h1>
         {post.data.description && <p class="abstract">{post.data.description}</p>}
-      </header>
-      {showTranslation && translationPath && <p class="lingua-nota"><a href={translationPath} hreflang={translation.data.lang} lang={translation.data.lang}>{en ? 'Leggi in italiano' : 'Read in English'} →</a></p>}
-      {post.data.translation && headings.length > 0 && <details class="article-index"><summary>{en ? 'In this note' : 'In questa nota'}</summary><ul>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
-      <div class="corpo-nota prosa">
-        <Content />
       </div>
-    </article>
-
-    <p class="ritorno"><a class="rimando" href={backPath}>← {en ? 'Back to all notes' : 'Torna a tutti i post'}</a></p>
-  </div>
+    </header>
+    <div class="fascia fascia-carta">
+      <div class="gabbia con-binario">
+        <aside class="binario">
+          {showTranslation && translationPath && <p class="lingua-nota"><a href={translationPath} hreflang={translation.data.lang} lang={translation.data.lang}>{en ? 'Leggi in italiano' : 'Read in English'} →</a></p>}
+          {post.data.translation && sections.length > 0 && (
+            <details class="article-index">
+              <summary>{en ? 'In this note' : 'In questa nota'}</summary>
+              <ul>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+            </details>
+          )}
+        </aside>
+        <div class="lettura">
+          <div class="corpo-nota prosa">
+            <Content />
+          </div>
+          <p class="ritorno"><a class="rimando" href={backPath}>← {en ? 'Back to all notes' : 'Torna a tutti i post'}</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
   <script is:inline defer src="/scripts/prreg-flow.js"></script>
 </BaseLayout>
 

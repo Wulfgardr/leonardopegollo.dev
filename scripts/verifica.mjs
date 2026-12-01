@@ -1,28 +1,25 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { createReadStream } from 'node:fs';
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { testiMediflow } from '../src/data/mediflow-testi.mjs';
 
 const checkout = fileURLToPath(new URL('../', import.meta.url));
-const fonte = 'd0fc8754704162ff62dae62e89e6db4701f888bc';
 const destinazione = process.argv[2] && resolve(process.argv[2]);
 const percorsiCattura = process.argv.slice(3);
 if (destinazione) await mkdir(destinazione, { recursive: true });
 const playModule = process.env.PLAYWRIGHT_MODULE;
 assert.ok(playModule, 'Indicare PLAYWRIGHT_MODULE con il percorso assoluto di Playwright');
 const { chromium } = createRequire(import.meta.url)(playModule);
-const misure = [{ width: 1440, height: 900 }, { width: 375, height: 812 }];
+const misure = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
 const tipi = {
   html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript',
-  xml: 'application/xml', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2',
+  xml: 'application/xml', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2',
 };
 
-async function avviaServer(radice, conCsp) {
+async function avviaServer(radice) {
   const headers = await readFile(join(radice, '_headers'), 'utf8');
   const csp = /^\s*Content-Security-Policy: (.+)$/m.exec(headers)?.[1];
   assert.ok(csp, '_headers deve contenere una CSP');
@@ -36,7 +33,7 @@ async function avviaServer(radice, conCsp) {
     const file = extname(percorso) ? percorso : join(percorso, 'index.html');
     try {
       if (!(await stat(file)).isFile()) throw new Error('Risorsa assente');
-      if (conCsp) res.setHeader('Content-Security-Policy', csp);
+      res.setHeader('Content-Security-Policy', csp);
       res.setHeader('Content-Type', tipi[extname(file).slice(1)] ?? 'application/octet-stream');
       createReadStream(file).pipe(res);
     } catch {
@@ -54,7 +51,6 @@ async function elencoPagine(radice) {
   return (await readdir(radice, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile() && entry.name === 'index.html')
     .map((entry) => entry.parentPath.slice(radice.length) || '/')
-    .filter((pagina) => pagina !== '/mediflow')
     .sort();
 }
 
@@ -64,94 +60,12 @@ async function apri(page, origine, percorso) {
   await page.evaluate(async () => {
     await Promise.all([
       document.fonts.ready,
-      ...Array.from(document.images, (img) => img.decode()),
+      ...[...document.images].filter((img) => img.checkVisibility()).map((img) => {
+        img.loading = 'eager';
+        return img.decode();
+      }),
     ]);
   });
-}
-
-function preparaRiferimento({ percorso, mediflow }) {
-  const stile = document.createElement('style');
-  stile.textContent = '.visually-hidden { display: none !important; } .article .meta { text-transform: none !important; }';
-  document.head.append(stile);
-  const note = document.querySelector('.notes-home');
-  if (note) document.querySelector('.project-home').before(note);
-
-  if (percorso === '/en') {
-    document.querySelector('.project-visual').remove();
-    document.querySelector('.project-head > div').innerHTML = `
-      <p>MediFlow is a free and open-source medical record for outpatient practice and community healthcare. It keeps the archive on your computer and works even without artificial intelligence.</p>
-      <p></p>
-      <p></p>
-      <a href="https://getmediflow.dev/en">Discover MediFlow →</a>`;
-  }
-
-  if (percorso === '/' || percorso === '/en') {
-    const testi = percorso === '/en' ? mediflow.en : mediflow.it;
-    const [, stato, superfici] = document.querySelectorAll('.project-head > div > p');
-    stato.textContent = testi.stato;
-    if (testi.nota) {
-      const nota = document.createElement('a');
-      nota.href = testi.nota.url;
-      nota.textContent = testi.nota.testo;
-      stato.append(' ', nota);
-    }
-    if (testi.superfici) superfici.textContent = testi.superfici;
-    else superfici.remove();
-  }
-
-  if (percorso === '/en/about') {
-    const paragrafo = (titolo) =>
-      Array.from(document.querySelectorAll('main h2')).find((h2) => h2.textContent === titolo).nextElementSibling;
-    const testo = (el) => el.textContent.replace(/\s+/gu, ' ').trim();
-    const sito = paragrafo('Why a website');
-    const seguito = sito.nextElementSibling;
-    const introduzione = testo(sito).split(' When you study,')[0];
-    const conclusione = testo(seguito).slice(testo(seguito).indexOf('Clinical data are not opinions.'));
-    sito.textContent = `${introduzione} I would like to try to write about what it means to provide healthcare when the time between a question, data and a prototype becomes much shorter. ${conclusione}`;
-    seguito.remove();
-
-    paragrafo('Bounded collaborations').textContent = 'I am interested in collaborations on AI in health and the public sector, with defined problems, traceable sources and explicit criteria for verification.';
-    const strumenti = paragrafo('Tools I use');
-    strumenti.textContent = testo(strumenti).split(' I write code myself')[0] + ' In MediFlow I design, direct and review: Codex and Claude Code write most of the code on my instructions.';
-  }
-}
-
-async function leggiPagina(page) {
-  return page.evaluate(() => {
-    const normalizza = (value) => value.replace(/\s+/gu, ' ').trim();
-    const visibile = (elemento) => elemento.checkVisibility({ checkVisibilityCSS: true });
-    const raccogli = (selettore, leggi) => Array.from(document.body.querySelectorAll(selettore))
-      .filter(visibile)
-      .map(leggi);
-    const testo = (elemento) => normalizza(elemento.innerText);
-    const frecce = document.createElement('style');
-    frecce.textContent = '.post-link .arrow[aria-hidden=true], .voce-indice .freccia[aria-hidden=true] { display: none !important; }';
-    document.head.append(frecce);
-    const lettura = {
-      testo: testo(document.body),
-      titoli: raccogli('h1,h2,h3,h4,h5,h6', testo),
-      enfasi: raccogli('b,strong,em,i', (el) => [el.localName, testo(el)]),
-      link: raccogli('a[href]', (el) => [testo(el), el.getAttribute('href'), el.target]),
-      vettori: Array.from(document.querySelectorAll('.mermaid svg'), (el) => el.outerHTML),
-      lingua: document.documentElement.lang,
-      title: document.title,
-      metadati: Array.from(document.querySelectorAll('link[rel=canonical], link[hreflang], meta[name=robots], meta[name=description]'),
-        (el) => el.outerHTML),
-    };
-    frecce.remove();
-    return lettura;
-  });
-}
-
-function confronta(atteso, pagina, percorso) {
-  if (pagina.testo !== atteso.testo) {
-    let indice = 0;
-    while (atteso.testo[indice] === pagina.testo[indice]) indice++;
-    assert.fail(`${percorso}: testo diverso al carattere ${indice + 1}\nFonte: ${atteso.testo.slice(Math.max(0, indice - 30), indice + 100)}\nSito:  ${pagina.testo.slice(Math.max(0, indice - 30), indice + 100)}`);
-  }
-  for (const chiave of ['titoli', 'enfasi', 'link', 'vettori', 'lingua', 'title', 'metadati']) {
-    assert.deepEqual(pagina[chiave], atteso[chiave], `${percorso}: ${chiave}`);
-  }
 }
 
 async function leggiAspetto(page) {
@@ -281,7 +195,7 @@ async function verificaTastiera(page) {
   return visti.size;
 }
 
-async function verificaPrreg(page, base, percorso) {
+async function verificaPrreg(page) {
   const flusso = page.locator('[data-prreg-flow]');
   if (!await flusso.count()) return;
   assert.equal(await flusso.getAttribute('data-prreg-enhanced'), 'true');
@@ -293,8 +207,6 @@ async function verificaPrreg(page, base, percorso) {
     assert.ok(await passi.nth(i).evaluate((el) => el.matches(':focus-visible')));
     const pannello = flusso.locator('[data-prreg-panel]').nth(i);
     assert.ok(await pannello.isVisible());
-    await base.locator('[data-prreg-step]').nth(i).evaluate((el) => el.click());
-    confronta(await leggiPagina(base), await leggiPagina(page), `${percorso} · PRREG ${i + 1}`);
   }
   await page.keyboard.press('End');
   assert.equal(await passi.last().getAttribute('aria-pressed'), 'true');
@@ -306,23 +218,61 @@ async function verificaPrreg(page, base, percorso) {
   await flusso.locator('[data-prreg-prev]').focus();
   await page.keyboard.press('Enter');
   assert.equal(await passi.first().getAttribute('aria-pressed'), 'true');
-  await base.locator('[data-prreg-step]').first().evaluate((el) => el.click());
 }
 
-async function controprove(page, atteso) {
-  const modifiche = [
-    ['main p', (el) => el.append('!')],
-    ['main h2', (el) => { el.hidden = true; }],
-    ['main em', (el) => el.replaceWith(...el.childNodes)],
-    ['main b', (el) => el.replaceWith(...el.childNodes)],
-    ['main a[href]', (el) => el.setAttribute('href', '/')],
-  ];
-  for (const [selettore, cambia] of modifiche) {
-    await page.locator(selettore).first().evaluate(cambia);
-    const mutato = await leggiPagina(page);
-    assert.throws(() => confronta(atteso, mutato, selettore), { name: 'AssertionError' });
-    await page.reload();
+async function leggiLink(page, origine) {
+  return page.evaluate((origine) => {
+    const produzione = new URL(document.querySelector('link[rel="canonical"]').href).origin;
+    return [...document.querySelectorAll('a[href], link[rel="canonical"], link[hreflang], link[rel="sitemap"]')]
+      .map((el) => new URL(el.getAttribute('href'), location.href))
+      .filter((url) => [origine, produzione].includes(url.origin))
+      .map((url) => {
+        const path = url.pathname.replace(/\/+$/, '') || '/';
+        return [path + url.search, decodeURIComponent(url.hash.slice(1))];
+      });
+  }, origine);
+}
+
+async function verificaTema(pagina, origine, tema) {
+  await apri(pagina, origine, '/mediflow');
+  const controllo = pagina.locator('[data-cambia-tema]');
+  const inverso = tema === 'light' ? 'dark' : 'light';
+  const premuto = (valore) => String(valore === 'dark');
+  const immagine = pagina.locator('.immagine-tema img:visible');
+  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(tema));
+  assert.match(await immagine.getAttribute('src'), new RegExp(`-${tema}\\.webp$`));
+  await controllo.focus();
+  await pagina.keyboard.press('Enter');
+  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(inverso));
+  assert.match(await immagine.getAttribute('src'), new RegExp(`-${inverso}\\.webp$`));
+  await apri(pagina, origine, '/about');
+  assert.equal(await pagina.locator('html').getAttribute('data-tema'), inverso);
+  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(inverso));
+}
+
+
+async function verificaPercorso(pagina, origine) {
+  await apri(pagina, origine, '/');
+  for (const [selettore, destinazione] of [
+    ['.testatina a[href="/mediflow"]', '/mediflow'],
+    ['.testatina a[hreflang="en"]', '/en/mediflow'],
+    ['.testatina a[href="/en/blog"]', '/en/blog'],
+    ['.voce-indice', '/en/blog/2026-09-09-who-owns-the-tools-of-healthcare'],
+    ['.lingua-nota a', '/blog/2026-09-09-di-chi-sono-gli-strumenti-della-sanita'],
+    ['.ritorno a', '/blog'],
+    ['.testatina a[href="/about"]', '/about'],
+  ]) {
+    await pagina.locator(selettore).first().focus();
+    await Promise.all([pagina.waitForURL(origine + destinazione), pagina.keyboard.press('Enter')]);
   }
+  const link = pagina.locator('.binario a[href="#lavoro"]');
+  await link.focus();
+  await Promise.all([pagina.waitForURL(origine + '/about#lavoro'), pagina.keyboard.press('Enter')]);
+  await pagina.waitForFunction(() => {
+    const titolo = document.getElementById('lavoro').getBoundingClientRect();
+    const testata = document.querySelector('.testatina').getBoundingClientRect().bottom;
+    return titolo.top >= testata && titolo.bottom < innerHeight;
+  });
 }
 
 const esito = [];
@@ -330,41 +280,15 @@ const annota = (riga) => {
   esito.push(riga);
   console.log(riga);
 };
+
 const dist = resolve(checkout, 'dist');
-await mkdir(join(checkout, '.astro'), { recursive: true });
-const temporanea = await mkdtemp(join(checkout, '.astro', 'verifica-saggio-'));
-const server = [];
+const pagine = await elencoPagine(dist);
+for (const percorso of percorsiCattura) {
+  assert.ok(pagine.includes(percorso), `Rotta da catturare sconosciuta: ${percorso}`);
+}
+const anteprima = await avviaServer(dist);
 let browser;
 try {
-  const archivio = execFileSync('git', ['archive', fonte], { cwd: checkout, maxBuffer: 32 * 1024 * 1024 });
-  execFileSync('tar', ['-xf', '-'], { cwd: temporanea, input: archivio });
-  annota(`Fonte dal commit ${fonte}. Build Astro della fonte in cartella temporanea.`);
-  execFileSync('npm', ['run', 'build'], { cwd: temporanea, stdio: 'inherit' });
-
-  const distFonte = join(temporanea, 'dist');
-  const pagine = await elencoPagine(dist);
-  for (const pagina of pagine) {
-    const html = await readFile(join(dist, pagina, 'index.html'), 'utf8');
-    for (const [, src, alt] of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"[^>]*?\salt="([^"]*)"/g)) {
-      const versione = /^\/images\/mediflow-(\d)(\d)(\d)\//.exec(src);
-      assert.ok(versione, `${pagina}: immagine d’interfaccia senza versione nel percorso: ${src}`);
-      assert.ok(alt.includes(versione.slice(1).join('.')), `${pagina}: l’alt di ${src} deve nominare la versione mostrata`);
-    }
-  }
-  annota('Immagini d’interfaccia: ognuna ha la versione nel percorso e nell’alt.');
-  assert.deepEqual(pagine, await elencoPagine(distFonte), 'Rotte pubblicate');
-  for (const percorso of percorsiCattura) {
-    assert.ok(pagine.includes(percorso), `Rotta da catturare sconosciuta: ${percorso}`);
-  }
-  for (const risorsa of ['rss.xml', 'en/rss.xml', 'sitemap.xml', 'mediflow/index.html']) {
-    assert.deepEqual(await readFile(join(dist, risorsa)), await readFile(join(distFonte, risorsa)), risorsa);
-  }
-  annota('RSS italiano e inglese, sitemap e redirect /mediflow coincidono byte per byte.');
-
-  const confronto = await avviaServer(distFonte, false);
-  server.push(confronto.server);
-  const anteprima = await avviaServer(dist, true);
-  server.push(anteprima.server);
   browser = await chromium.launch({
     channel: 'chrome',
     chromiumSandbox: true,
@@ -373,119 +297,88 @@ try {
   const cdp = await browser.newBrowserCDPSession();
   const { arguments: argomenti } = await cdp.send('Browser.getBrowserCommandLine');
   assert.ok(!argomenti.includes('--no-sandbox'));
-  const contesto = await browser.newContext({ colorScheme: 'light', reducedMotion: 'reduce', serviceWorkers: 'block' });
-  await contesto.route('**/*', (route) => {
-    const origine = new URL(route.request().url()).origin;
-    return [confronto.url, anteprima.url].includes(origine) ? route.continue() : route.abort();
-  });
+  annota(`Google Chrome ${browser.version()} con sandbox. Rete limitata al loopback. CSP di produzione attiva.`);
 
-  const base = await contesto.newPage();
-  const pagina = await contesto.newPage();
-  const errori = [];
-  pagina.on('pageerror', (error) => errori.push(String(error)));
-  pagina.on('console', (msg) => {
-    if (msg.type() === 'error') errori.push(msg.text());
-  });
-  annota(`Google Chrome ${browser.version()} con sandbox. Rete limitata ai due server locali. CSP di produzione attiva sull’anteprima.`);
-  for (const percorso of pagine) {
-    for (const misura of misure) {
-      await base.setViewportSize(misura);
-      await pagina.setViewportSize(misura);
-      await apri(base, confronto.url, percorso);
-      await base.evaluate(preparaRiferimento, { percorso, mediflow: testiMediflow });
-      await apri(pagina, anteprima.url, percorso);
-      const atteso = await leggiPagina(base);
-      confronta(atteso, await leggiPagina(pagina), percorso);
-      await verificaPrreg(pagina, base, percorso);
-      for (const scheda of [base, pagina]) {
-        await scheda.evaluate(() => {
-          for (const dettagli of document.querySelectorAll('details')) dettagli.open = true;
-        });
+  const link = new Map();
+  const risorse = new Map();
+  for (const misura of misure) {
+    for (const tema of ['light', 'dark']) {
+      const contesto = await browser.newContext({
+        viewport: misura, colorScheme: tema, reducedMotion: 'reduce', serviceWorkers: 'block',
+        ...(misura.width === 390 ? { isMobile: true, hasTouch: true } : {}),
+      });
+      await contesto.route('**/*', (route) =>
+        new URL(route.request().url()).origin === anteprima.url ? route.continue() : route.abort());
+      const pagina = await contesto.newPage();
+      const errori = [];
+      pagina.on('pageerror', (error) => errori.push(String(error)));
+      pagina.on('console', (msg) => {
+        if (msg.type() === 'error') errori.push(msg.text());
+      });
+      for (const percorso of pagine) {
+        await apri(pagina, anteprima.url, percorso);
+        assert.equal(await pagina.locator('h1').count(), 1, percorso);
+        const etichetta = `${percorso} · ${misura.width}×${misura.height} · ${tema}`;
+        if (!link.has(percorso)) {
+          link.set(percorso, await leggiLink(pagina, anteprima.url));
+          risorse.set(percorso, new Set(await pagina.locator('[id]').evaluateAll((elementi) => elementi.map((el) => el.id))));
+          for (const immagine of await pagina.locator('main img').all()) {
+            const src = await immagine.getAttribute('src');
+            if (!src?.startsWith('/images/mediflow-')) continue;
+            const versione = /^\/images\/mediflow-(\d)(\d)(\d)\//.exec(src);
+            assert.ok(versione, `${percorso}: immagine d’interfaccia senza versione nel percorso: ${src}`);
+            assert.ok((await immagine.getAttribute('alt'))?.includes(versione.slice(1).join('.')), `${percorso}: l’alt di ${src} deve nominare la versione mostrata`);
+          }
+        }
+        if (destinazione && (!percorsiCattura.length || percorsiCattura.includes(percorso))) {
+          const nome = percorso === '/' ? 'home' : percorso.slice(1).replaceAll('/', '__');
+          const radice = join(destinazione, `${misura.width}-${tema}`);
+          await mkdir(radice, { recursive: true });
+          await pagina.screenshot({ path: join(radice, `${nome}.png`) });
+        }
+        const tasti = await verificaTastiera(pagina);
+        await verificaPrreg(pagina);
+        const stile = await leggiAspetto(pagina);
+        assert.equal(stile.viewport, misura.width, `${etichetta}: larghezza del viewport`);
+        assert.equal(stile.larghezza, stile.viewport, `${etichetta}: overflow della pagina`);
+        assert.deepEqual(stile.fuoriFoglio, [], `${etichetta}: testo fuori dal viewport`);
+        assert.deepEqual(stile.difetti, [], `${etichetta}: contrasto del testo`);
+        assert.deepEqual(stile.enfasi, [], `${etichetta}: enfasi non visibile`);
+        assert.deepEqual(stile.testoCss, [], `${etichetta}: testo aggiunto dal CSS`);
+        assert.ok(stile.font.some(([famiglia, stile]) => famiglia === 'Newsreader' && stile === 'normal'), etichetta);
+        assert.ok(stile.focus >= 3 && stile.focusSalto >= 3, `${etichetta}: contrasto del focus`);
+        if (percorso === '/' || percorso === '/en') assert.ok(stile.termineInProsa, `${etichetta}: local-first in prosa`);
+        assert.deepEqual(errori, [], `${etichetta}: errori del browser`);
+        annota(`PASS ${etichetta} · ${tasti} elementi da tastiera · contrasto min. ${stile.minimo.toFixed(2)}:1`);
       }
-      confronta(await leggiPagina(base), await leggiPagina(pagina), `${percorso} · indice aperto`);
-      const stile = await leggiAspetto(pagina);
-      const etichetta = `${percorso} · ${misura.width}×${misura.height}`;
-      assert.equal(stile.larghezza, stile.viewport, `${etichetta}: overflow della pagina`);
-      assert.deepEqual(stile.fuoriFoglio, [], `${etichetta}: testo fuori dal foglio`);
-      assert.deepEqual(stile.difetti, [], `${etichetta}: contrasto del testo`);
-      assert.deepEqual(stile.enfasi, [], `${etichetta}: enfasi non visibile`);
-      assert.deepEqual(stile.testoCss, [], `${etichetta}: testo aggiunto dal CSS`);
-      assert.ok(stile.font.some(([famiglia, stile]) => famiglia === 'Newsreader' && stile === 'normal'), etichetta);
-      if (atteso.enfasi.some(([tag]) => ['em', 'i'].includes(tag))) {
-        assert.ok(stile.font.some(([famiglia, stile]) => famiglia === 'Newsreader' && stile === 'italic'), etichetta);
-      }
-      assert.ok(stile.focus >= 3 && stile.focusSalto >= 3, `${etichetta}: contrasto del focus`);
-      if (percorso === '/' || percorso === '/en') {
-        assert.ok(stile.termineInProsa, `${etichetta}: local-first in prosa`);
-      }
-
-      await apri(pagina, anteprima.url, percorso);
-      if (destinazione && (!percorsiCattura.length || percorsiCattura.includes(percorso))) {
-        const nome = percorso === '/' ? 'home' : percorso.replace(/^\//, '').replaceAll('/', '__') + (percorso === '/en' ? '__home' : '');
-        const radice = join(destinazione, `${misura.width}x${misura.height}`);
-        await mkdir(radice, { recursive: true });
-        await pagina.screenshot({ path: join(radice, `${nome}.png`) });
-        await pagina.screenshot({ path: join(radice, `${nome}--intera.png`), fullPage: true });
-      }
-      const tasti = await verificaTastiera(pagina);
-      assert.deepEqual(errori, [], `${etichetta}: errori del browser`);
-      annota(`PASS ${etichetta} · ${atteso.testo.length} caratteri · ${atteso.enfasi.length} enfasi · ${atteso.link.length} link · ${tasti} elementi da tastiera · contrasto min. ${stile.minimo.toFixed(2)}:1 · focus min. ${Math.min(stile.focus, stile.focusSalto).toFixed(2)}:1`);
+      await verificaPercorso(pagina, anteprima.url);
+      await verificaTema(pagina, anteprima.url, tema);
+      annota(`PASS navigazione e tema ${tema} · percorso da tastiera, immagine corrispondente e preferenza fra pagine · ${misura.width} px`);
+      await contesto.close();
     }
   }
-  await apri(pagina, anteprima.url, '/');
-  for (const [selettore, arrivo] of [
-    ['.testatina a[href="/blog"]', '/blog'],
-    ['.voce-indice', '/blog/2026-09-09-di-chi-sono-gli-strumenti-della-sanita'],
-    ['.lingua-nota a', '/en/blog/2026-09-09-who-owns-the-tools-of-healthcare'],
-    ['.ritorno a', '/en/blog'],
-    ['.testatina a[href="/en/about"]', '/en/about'],
-    ['.testatina a[hreflang="it"]', '/about'],
-  ]) {
-    await pagina.locator(selettore).first().focus();
-    await Promise.all([pagina.waitForURL(new URL(arrivo, anteprima.url).href), pagina.keyboard.press('Enter')]);
-  }
-  annota('Percorso da tastiera riuscito dalla home italiana al blog, alla nota, alla traduzione e alle biografie.');
-  for (const percorso of ['/about', '/en/about']) {
-    await apri(base, confronto.url, percorso);
-    await base.evaluate(preparaRiferimento, { percorso, mediflow: testiMediflow });
-    await apri(pagina, anteprima.url, percorso);
-    await controprove(pagina, await leggiPagina(base));
-    annota(`Cinque controprove respinte su ${percorso}: punteggiatura, titolo nascosto, corsivo, grassetto e destinazione di un link.`);
-  }
 
-  for (const misura of misure) {
-    await pagina.setViewportSize(misura);
-    await apri(pagina, anteprima.url, '/blog');
-    const sito = pagina.locator('.testata');
-    await sito.hover();
-    assert.equal(await sito.evaluate((el) => getComputedStyle(el).textDecorationLine), 'underline');
-    const riga = pagina.locator('.voce-indice').first();
-    const fondo = await riga.evaluate((el) => getComputedStyle(el).backgroundColor);
-    await riga.hover();
-    assert.notEqual(await riga.evaluate((el) => getComputedStyle(el).backgroundColor), fondo);
-    await riga.click();
-    assert.equal(await pagina.locator('.testatina a[aria-current=location]').getAttribute('href'), '/blog');
-
-    const indice = pagina.locator('.article-index');
-    await indice.locator('summary').focus();
-    await pagina.keyboard.press('Enter');
-    const voce = indice.locator('a[href^="#"]').first();
-    const frammento = await voce.getAttribute('href');
-    await pagina.keyboard.press('Tab');
-    assert.equal(await pagina.locator(':focus-visible').getAttribute('href'), frammento);
-    await pagina.keyboard.press('Enter');
-    await pagina.waitForURL((url) => url.hash === frammento);
-    const posizione = await pagina.locator(frammento).evaluate((el) => el.getBoundingClientRect().top);
-    assert.ok(posizione >= 19 && posizione < misura.height / 2, `Titolo raggiunto dall'indice: ${posizione}px`);
-    annota(`PASS stati dei link e salto dall’indice al titolo · ${misura.width}×${misura.height}`);
+  for (const [pagina, destinazioni] of link) {
+    for (const [destinazione, frammento] of destinazioni) {
+      if (!risorse.has(destinazione)) {
+        const response = await fetch(anteprima.url + destinazione);
+        assert.equal(response.status, 200, `${pagina} → ${destinazione}`);
+        await response.body?.cancel();
+        risorse.set(destinazione, new Set());
+      }
+      if (frammento) {
+        assert.ok(risorse.get(destinazione).has(frammento), `${pagina} → ${destinazione}#${frammento}`);
+      }
+    }
   }
-  annota(`PASS ${pagine.length} rotte × ${misure.length} viewport.`);
+  const linkVerificati = [...link.values()].reduce((totale, voci) => totale + voci.length, 0);
+  annota(`PASS ${linkVerificati} link interni e relativi frammenti, anteprima statica di produzione.`);
+  annota(`PASS ${pagine.length} rotte × ${misure.length} viewport × 2 temi.`);
 } catch (error) {
   annota(error.stack);
   process.exitCode = 1;
 } finally {
   await browser?.close();
-  for (const istanza of server) await new Promise((resolve) => istanza.close(resolve));
-  await rm(temporanea, { recursive: true, force: true });
+  await new Promise((ok) => anteprima.server.close(ok));
   if (destinazione) await writeFile(join(destinazione, 'verifica.log'), esito.join('\n') + '\n');
 }

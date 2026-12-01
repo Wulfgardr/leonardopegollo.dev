@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import SocialLinks from '~/components/SocialLinks.astro';
+
+const sezioni = {
+  lavoro: 'Cosa faccio per lavoro',
+  interessi: 'La cosa che mi diverte di più',
+  sito: 'Perché un sito',
+  contenuti: 'Cosa troverai qui',
+  collaborazioni: 'Collaborazioni delimitate',
+  strumenti: 'Strumenti che uso',
+  scrivermi: 'Come scrivermi',
+};
 ---
 <BaseLayout
   title="Chi sono"
@@ -9,129 +19,140 @@ import SocialLinks from '~/components/SocialLinks.astro';
   switchPath="/en/about"
   mainClass="biografia"
 >
-  <header class="frontespizio">
-    <h1>Leonardo Pegollo</h1>
-    <div class="presentazione prosa">
-      <p>
-        Medico di distretto a Milano. Sanità territoriale, pazienti complessi,
-        domiciliarità. Nel lavoro clinico di oggi dati, prevenzione, medicina
-        d'iniziativa e codice assistito entrano nello stesso campo: non come
-        identità separata, ma come modi per ridurre attrito e tenere insieme
-        informazioni, persone, decisioni.
-      </p>
+  <header class="fascia frontespizio">
+    <div class="gabbia griglia-sezione">
+      <h1>Leonardo Pegollo</h1>
+      <div class="presentazione prosa">
+        <p>
+          Medico di distretto a Milano. Sanità territoriale, pazienti complessi,
+          domiciliarità. Nel lavoro clinico di oggi dati, prevenzione, medicina
+          d'iniziativa e codice assistito entrano nello stesso campo: non come
+          identità separata, ma come modi per ridurre attrito e tenere insieme
+          informazioni, persone, decisioni.
+        </p>
 
-      <SocialLinks />
+        <SocialLinks />
+      </div>
     </div>
   </header>
 
-  <section class="sezione" aria-labelledby="lavoro">
-    <h2 id="lavoro">Cosa faccio per lavoro</h2>
-    <div class="prosa">
-      <p>
-        Faccio il medico di distretto. Da sempre lavoro su <b>sanità territoriale</b>,
-        <b>pazienti complessi</b> e <b>domiciliarità</b>: la parte di sistema dove la
-        cura non si esaurisce con la prescrizione, ma comincia lì. È un mestiere fatto
-        di percorsi, di reti, di transizioni fra ospedale e territorio, di tempo speso
-        a tenere insieme pezzi che altrove si parlano poco.
-      </p>
-      <p>
-        Sono fresco di <b>master in gestione delle aziende sociosanitarie</b>. Mi ha
-        lasciato addosso un certo modo di guardare i processi: cercare i punti dove
-        un servizio si rompe, capire chi paga davvero quel costo, provare a
-        ridisegnarlo prima che il costo diventi cronico.
-      </p>
-    </div>
-  </section>
+  <div class="fascia fascia-carta">
+    <div class="gabbia con-binario">
+      <nav class="binario" aria-label="In questa pagina">
+        {Object.entries(sezioni).map(([id, titolo]) => <a href={`#${id}`}>{titolo}</a>)}
+      </nav>
+      <div class="sezioni-biografia">
+        <section class="sezione" aria-labelledby="lavoro">
+          <h2 id="lavoro">{sezioni.lavoro}</h2>
+          <div class="prosa">
+            <p>
+              Faccio il medico di distretto. Da sempre lavoro su <b>sanità territoriale</b>,
+              <b>pazienti complessi</b> e <b>domiciliarità</b>: la parte di sistema dove la
+              cura non si esaurisce con la prescrizione, ma comincia lì. È un mestiere fatto
+              di percorsi, di reti, di transizioni fra ospedale e territorio, di tempo speso
+              a tenere insieme pezzi che altrove si parlano poco.
+            </p>
+            <p>
+              Sono fresco di <b>master in gestione delle aziende sociosanitarie</b>. Mi ha
+              lasciato addosso un certo modo di guardare i processi: cercare i punti dove
+              un servizio si rompe, capire chi paga davvero quel costo, provare a
+              ridisegnarlo prima che il costo diventi cronico.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="interessi">
-    <h2 id="interessi">La cosa che mi diverte di più</h2>
-    <div class="prosa">
-      <p>
-        Mi interessa il punto in cui operatività clinica, dati e piccoli applicativi
-        possono parlarsi davvero. Ragionare su cosa fare, come farlo, e
-        <b>come renderlo pratico</b>. Inizialmente per me. Poi, se viene bene,
-        per chiunque voglia uno strumento per gestire la propria attività clinica.
-      </p>
-      <p>
-        È anche il principio di una buona pratica di <em>service redesign</em>:
-        fare prototipi piccoli, provarli con chi ci lavora ogni giorno, correggerli
-        senza innamorarsi troppo dell'idea iniziale. Lo faccio anche con me stesso,
-        e lo posso raccontare con cognizione di causa.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="interessi">
+          <h2 id="interessi">{sezioni.interessi}</h2>
+          <div class="prosa">
+            <p>
+              Mi interessa il punto in cui operatività clinica, dati e piccoli applicativi
+              possono parlarsi davvero. Ragionare su cosa fare, come farlo, e
+              <b>come renderlo pratico</b>. Inizialmente per me. Poi, se viene bene,
+              per chiunque voglia uno strumento per gestire la propria attività clinica.
+            </p>
+            <p>
+              È anche il principio di una buona pratica di <em>service redesign</em>:
+              fare prototipi piccoli, provarli con chi ci lavora ogni giorno, correggerli
+              senza innamorarsi troppo dell'idea iniziale. Lo faccio anche con me stesso,
+              e lo posso raccontare con cognizione di causa.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="sito">
-    <h2 id="sito">Perché un sito</h2>
-    <div class="prosa">
-      <p>
-        Perché fermarsi a costruire un applicativo solo "per sé" sarebbe un peccato.
-        Vorrei provare a scrivere cosa significa fare sanità quando il tempo fra
-        domanda, dato e prototipo si accorcia molto. I dati clinici non sono
-        opinioni. Le scelte di topologia non sono dettagli di stile. Le regole non
-        sono ostacoli al prodotto: sono il prodotto.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="sito">
+          <h2 id="sito">{sezioni.sito}</h2>
+          <div class="prosa">
+            <p>
+              Perché fermarsi a costruire un applicativo solo "per sé" sarebbe un peccato.
+              Vorrei provare a scrivere cosa significa fare sanità quando il tempo fra
+              domanda, dato e prototipo si accorcia molto. I dati clinici non sono
+              opinioni. Le scelte di topologia non sono dettagli di stile. Le regole non
+              sono ostacoli al prodotto: sono il prodotto.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="contenuti">
-    <h2 id="contenuti">Cosa troverai qui</h2>
-    <div class="prosa">
-      <p>
-        Per ora la <a href="https://getmediflow.dev">presentazione di MediFlow</a>.
-        Da qui in avanti il <a href="/blog">blog</a> raccoglierà note di
-        lavoro su privacy, topologia delle app cliniche, governance dei flussi,
-        prototipizzazione partecipata, qualità dei dati, integrazione con SISS/FSE,
-        e qualche pezzo più libero su come si studia, si decide e si sbaglia in
-        sanità territoriale.
-      </p>
-      <p>
-        Niente cadenza fissa. Niente clickbait. Quando ho qualcosa da dire che
-        regge alla rilettura, lo scrivo.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="contenuti">
+          <h2 id="contenuti">{sezioni.contenuti}</h2>
+          <div class="prosa">
+            <p>
+              Per ora la <a href="/mediflow">presentazione di MediFlow</a>.
+              Da qui in avanti il <a href="/blog">blog</a> raccoglierà note di
+              lavoro su privacy, topologia delle app cliniche, governance dei flussi,
+              prototipizzazione partecipata, qualità dei dati, integrazione con SISS/FSE,
+              e qualche pezzo più libero su come si studia, si decide e si sbaglia in
+              sanità territoriale.
+            </p>
+            <p>
+              Niente cadenza fissa. Niente clickbait. Quando ho qualcosa da dire che
+              regge alla rilettura, lo scrivo.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="collaborazioni">
-    <h2 id="collaborazioni">Collaborazioni delimitate</h2>
-    <div class="prosa">
-      <p>
-        Mi interessano collaborazioni su AI in health e public sector, con problemi
-        definiti, fonti tracciabili e criteri di verifica espliciti.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="collaborazioni">
+          <h2 id="collaborazioni">{sezioni.collaborazioni}</h2>
+          <div class="prosa">
+            <p>
+              Mi interessano collaborazioni su AI in health e public sector, con problemi
+              definiti, fonti tracciabili e criteri di verifica espliciti.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="strumenti">
-    <h2 id="strumenti">Strumenti che uso</h2>
-    <div class="prosa">
-      <p>
-        SQL, Python e R per leggere dati e fare ordine. TypeScript, Astro e altri
-        strumenti web quando serve. In MediFlow progetto, dirigo e rivedo: gran
-        parte del codice la scrivono Codex e Claude Code su mie istruzioni.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="strumenti">
+          <h2 id="strumenti">{sezioni.strumenti}</h2>
+          <div class="prosa">
+            <p>
+              SQL, Python e R per leggere dati e fare ordine. TypeScript, Astro e altri
+              strumenti web quando serve. In MediFlow progetto, dirigo e rivedo: gran
+              parte del codice la scrivono Codex e Claude Code su mie istruzioni.
+            </p>
+          </div>
+        </section>
 
-  <section class="sezione" aria-labelledby="scrivermi">
-    <h2 id="scrivermi">Come scrivermi</h2>
-    <div class="prosa">
-      <p>
-        Tre canali, in ordine di formalità decrescente: email, X, GitHub.
-      </p>
-      <SocialLinks />
-      <p>
-        Vai dritto al punto: due righe vanno bene quanto venti, basta che si
-        capisca cosa cerchi. Rispondo nel giro di pochi giorni quando non sono
-        in trincea operativa.
-      </p>
-    </div>
-  </section>
+        <section class="sezione" aria-labelledby="scrivermi">
+          <h2 id="scrivermi">{sezioni.scrivermi}</h2>
+          <div class="prosa">
+            <p>
+              Tre canali, in ordine di formalità decrescente: email, X, GitHub.
+            </p>
+            <SocialLinks />
+            <p>
+              Vai dritto al punto: due righe vanno bene quanto venti, basta che si
+              capisca cosa cerchi. Rispondo nel giro di pochi giorni quando non sono
+              in trincea operativa.
+            </p>
+          </div>
+        </section>
 
-  <div class="chiusura">
-    <p>
-      Questa pagina è scritta in prima persona da me e poi riasciugata.
-      Se trovi un'inesattezza nei dettagli professionali, scrivimi.
-    </p>
+        <div class="chiusura">
+          <p>
+            Questa pagina è scritta in prima persona da me e poi riasciugata.
+            Se trovi un'inesattezza nei dettagli professionali, scrivimi.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </BaseLayout>

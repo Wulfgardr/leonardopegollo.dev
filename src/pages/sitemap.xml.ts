@@ -20,6 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: SitemapUrl[] = [
     { loc: `${base}/`, alternates: pageAlternates('/', '/en') },
     { loc: `${base}/about`, alternates: pageAlternates('/about', '/en/about') },
+    { loc: `${base}/mediflow`, alternates: pageAlternates('/mediflow', '/en/mediflow') },
     { loc: `${base}/blog`, alternates: pageAlternates('/blog', '/en/blog') },
     ...posts.map((post) => {
       const locPath = post.data.lang === 'en' ? `/en/blog/${post.id}` : `/blog/${post.id}`;

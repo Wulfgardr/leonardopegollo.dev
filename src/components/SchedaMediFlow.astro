@@ -1,0 +1,65 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import ImmagineTema from '~/components/ImmagineTema.astro';
+import { testiMediflow } from '~/data/mediflow-testi.mjs';
+import catture from '../../public/images/mediflow-091/provenance.json';
+
+interface Props {
+  lang?: 'it' | 'en';
+}
+
+const { lang = 'it' } = Astro.props;
+const en = lang === 'en';
+const mediflow = testiMediflow[lang];
+const description = en
+  ? 'MediFlow is a free and open-source medical record for outpatient practice and community healthcare.'
+  : "MediFlow è una cartella clinica gratuita e a codice aperto per l’ambulatorio e la medicina territoriale.";
+const source = `https://github.com/Wulfgardr/mediflow/tree/${catture.sourceCommit}`;
+const revisione = catture.sourceCommit.slice(0, 8);
+const { version } = catture;
+const novita = en ? 'https://getmediflow.dev/en/changes' : 'https://getmediflow.dev/novita';
+const dataCattura = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(catture.capturedOn));
+---
+<BaseLayout
+  title="MediFlow"
+  {lang}
+  {description}
+  alternates={[{ lang: en ? 'it' : 'en', path: en ? '/mediflow' : '/en/mediflow' }, { lang: 'x-default', path: '/mediflow' }]}
+  switchPath={en ? '/mediflow' : '/en/mediflow'}
+  mainClass="scheda-progetto"
+>
+  <section class="fascia frontespizio" aria-labelledby="titolo-mediflow">
+    <div class="gabbia">
+      <h1 id="titolo-mediflow">MediFlow</h1>
+      <div class="apertura-testo">
+        <div class="prosa">
+          <p>{mediflow.presentazione}</p>
+          <div class="azioni">
+            <a class="primario" href={en ? 'https://getmediflow.dev/en' : 'https://getmediflow.dev'}>{en ? 'Discover MediFlow' : 'Scopri MediFlow'} <span aria-hidden="true">↗</span></a>
+            <a class="rimando" href="https://github.com/Wulfgardr/mediflow">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="stato prosa">
+          <p>{mediflow.stato}{mediflow.nota && <> <a href={mediflow.nota.url}>{mediflow.nota.testo}</a></>}</p>
+          {!mediflow.nota && <p><a href={novita}>{en ? 'Release notes' : 'Note di rilascio'}</a></p>}
+        </div>
+      </div>
+      <figure class="schermata">
+        <a href={source}>
+          <ImmagineTema
+            base="/images/mediflow-091/scheda"
+            format="webp"
+            width={2000}
+            height={1250}
+            loading="lazy"
+            alt={en ? `Patient record with invented data in MediFlow ${version} (development build).` : `Scheda paziente con dati inventati in MediFlow ${version} (versione di sviluppo).`}
+          />
+        </a>
+        <figcaption>
+          {en ? `MediFlow ${version} in development, with invented data.` : `MediFlow ${version} in sviluppo, con dati inventati.`}
+          {' '}<time datetime={catture.capturedOn}>{dataCattura}</time> · <a href={source}><code>{revisione}</code></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</BaseLayout>
