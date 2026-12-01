@@ -8,13 +8,13 @@ lang: en
 translation: "2026-08-11-prreg-netlog-siss-parte-2"
 ---
 
-> **Methodological note.** This post is the second part of the [mapping of the SISS prescribing flow](/en/blog/2026-05-21-siss-integration-mediflow-architecture-tradeoffs/). It comes from analysis of a Chrome NetLog collected during a real session on **Prescrittivo Regionale (PRREG) Produzione**. The log was read only in redacted form: host, path, method, status, sequence and timings. No cookies, tokens, headers, query strings, payloads, regional identifiers, patient data or clinical content are reported. Endpoint names are not a public specification and must not be treated as an integration contract. They are traces of observed behaviour.
+> **Methodological note.** This post is the second part of the [mapping of the SISS prescribing flow](/en/blog/2026-05-21-siss-integration-mediflow-architecture-tradeoffs/). It comes from analysis of a Chrome NetLog collected during a real session on **Prescrittivo Regionale (PRREG) Produzione**. I only read the redacted version of the log, which showed host, path, method, status, sequence and timings. No cookies, tokens, headers, query strings, payloads, regional identifiers, patient data or clinical content are reported. Endpoint names are not a public specification and must not be treated as an integration contract. They are traces of observed behaviour.
 
-In the first post, the thesis was cautious: the old SISS prescribing module was an older-generation SPA (Single Page Application), centred on `POST /prescrizione/jsonBroker`, an application broker repeatedly called by the browser. The architectural consequence was uncomfortable but clear: a practice system such as MediFlow could prepare context, a draft and reconciliation, but the actual prescribing act remained in the regional portal.
+In the first post, the thesis was cautious: the old SISS prescribing module was an older-generation SPA (Single Page Application), centred on `POST /prescrizione/jsonBroker`, an application broker repeatedly called by the browser. MediFlow could prepare the context and a draft and lay the groundwork for reconciliation. Prescribing itself stayed in the regional portal.
 
-PRREG changes the landscape. Not in the sense that it magically becomes a public API for practice systems. It changes it because the observed traffic no longer resembles the opaque old broker. The new module exposes a more readable surface to the browser, made up of REST endpoints with domain names: service search, static data, checks, partitioning, registration preparation, registration response, printing, cancellation, history and errors.
+With PRREG, the traffic I observed is easier to read than it was with the old broker. Practice systems still have no public API. In the new module, we can see REST endpoints named after the operations they handle: service search, static data, checks, partitioning, registration preparation, registration response, printing, cancellation, history and errors.
 
-This is the important point: PRREG is more modern and more articulated, but it remains inside the authenticated regional web app perimeter. The jump from "I can observe semantic endpoints in the browser" to "I can integrate them into MediFlow" is not technical. It is about authorisation, contracts, security and responsibility.
+PRREG is more modern and has more clearly defined parts, but it still runs inside the authenticated regional web app. Going from "I can observe semantic endpoints in the browser" to "I can integrate them into MediFlow" means dealing with authorisation, contracts, security and responsibility.
 
 ## The new shape of the problem
 
@@ -42,7 +42,7 @@ SISS menu
 -> possible cancellation or deletion
 ```
 
-This is not a cosmetic detail. In the old world, the browser seemed to speak to a generic remote function. In the new world, it speaks to a backend that gives a glimpse of domain modelling. The system is no longer merely "sending a request to the broker"; it is doing recognisable things: searching for prescribable items, mapping them into a prescription, checking their validity, splitting them when necessary, registering them, printing them and cancelling them.
+In the old module, it looked as though the browser was just "sending a request to the broker", calling a generic remote function. Now you can recognise the prescribing operations in the backend: searching for prescribable items, mapping them into a prescription, checking their validity, splitting them when necessary, registering them, printing them and cancelling them.
 
 For people working on a practice system this is a relevant difference. Not because it authorises consuming those endpoints, but because it makes the flow's junctions clearer.
 
@@ -59,13 +59,11 @@ The observed chain passes through:
 - application root `/prescrittivoRegionale`;
 - internal bootstrap with HCP4I OAuth and PILe.
 
-This says two things.
+The doctor signs into PRREG as a regional operator with a role, an organisation and authorisation attributes. The web app receives the context that determines what that person can do at that moment.
 
-First: the doctor does not enter PRREG as a generic user. They enter as a profiled regional operator, with a role, structure and authorisation attributes. The web app is not merely displaying a form: it is receiving a functional context that determines what that person can do at that moment.
+REST endpoints alone don’t make a channel available to third-party applications. The endpoints live inside an already authenticated session, built by the browser and regional middleware. Calling them outside that context would mean rebuilding session, credential, role, consent, audit and responsibility for the act. That is exactly the boundary that made handoff sensible in the first post.
 
-Second: the existence of REST endpoints does not equal the existence of an application channel for third parties. The endpoints live inside an already authenticated session, built by the browser and regional middleware. Calling them outside that context would mean rebuilding session, credential, role, consent, audit and responsibility for the act. That is exactly the boundary that made handoff sensible in the first post.
-
-The difference is that we can now see the wall more clearly.
+We can now see more clearly where that boundary lies.
 
 ## Bootstrap: PRREG loads as a domain application
 
@@ -99,7 +97,7 @@ From a UX (User Experience) perspective, this also explains why the first load c
 
 ## From free text to classification
 
-In the first post I pointed out PRREG's most visible novelty: the free-text field. The old portal forced the user to reason by branch—pharmaceutical or specialist, then the matching catalogue, then selection. PRREG leaves more room for the natural gesture: write what you want to prescribe and let the system suggest or classify it.
+In the first post I pointed out PRREG's most visible novelty: the free-text field. The old portal forced the user to choose a branch first (medicines or specialist services), then the matching catalogue, then the item. PRREG leaves more room for the natural gesture: write what you want to prescribe and let the system suggest or classify it.
 
 The NetLog confirms that this UI experience has a backend counterpart. The traffic contains calls such as:
 
@@ -222,7 +220,7 @@ In the log, these calls precede or accompany parts of the prescribing session. P
 
 This is consistent with a mature regional module. A prescriber does not work on an empty page: they need to see what has already been produced, import or reuse items, check outcomes and cancel or correct.
 
-This also reveals a performance detail: in the observed trace, `prescriptions-history/search` was the slowest surface, with durations around several seconds and peaks above eight. It is not a statistical proof, only one log. It does, however, explain part of the perceived latency: slow operations are not only registration of the act, but also reconstruction of the context.
+This also reveals a performance detail: in the observed trace, `prescriptions-history/search` was the slowest surface, with durations around several seconds and peaks above eight. That’s one log, so the timings apply to that session. It does help explain some of the wait. Reconstructing the context takes time as well as registering the prescription.
 
 PRREG's UX may be better than the old module, but if every history search or recovery goes through heavy regional round trips, the doctor will continue to experience the system as slow.
 
@@ -338,7 +336,7 @@ The last row is the important one. PRREG makes the logic clearer, perhaps the pr
     <div class="prreg-boundary__arrow" aria-hidden="true">→</div>
     <div class="prreg-boundary__card stop"><h4>Underlying services</h4><p>The traffic shows that they exist. It does not demonstrate stability, documentation, accreditation or terms of use for third parties.</p></div>
   </div>
-  <figcaption>In the old module, semantics were concentrated in `jsonBroker`; in PRREG they are distributed across named surfaces. In both cases, this is observed behaviour of the official client.</figcaption>
+  <figcaption>In the old module, semantics were concentrated in `jsonBroker`. In PRREG they are distributed across named surfaces. In both cases, this is observed behaviour of the official client.</figcaption>
 </figure>
 
 ### Not all practice systems are in the same position
@@ -374,7 +372,7 @@ PRREG mainly improves the middle piece, the stock interface. That is already use
 
 There are, however, three practical changes to consider.
 
-The first is the launcher. If the real operational module is `/prescrittivoRegionale`, a launcher that still points to the old `/prescrizione/` root risks being conceptually aligned with the documents but technically behind. The most cautious choice is not to call internal endpoints; it is to decide whether to open the SISS menu, the official PRREG root or both during the transition.
+The first is the launcher. If the real operational module is `/prescrittivoRegionale`, a launcher that still points to the old `/prescrizione/` root risks being conceptually aligned with the documents but technically behind. The cautious choice for the launcher is to leave the internal endpoints alone and decide whether to open the SISS menu, the official PRREG root or both during the transition.
 
 The second is local audit. It is no longer enough to say "prescription launched". It would be useful to distinguish at least:
 
@@ -409,10 +407,10 @@ Using endpoints observed in the browser as though they were public APIs would im
 
 That is exactly the step MediFlow avoids for now.
 
-The best use of this analysis is not to bypass PRREG. It is to understand better how to assist the operator without lying about the boundary.
+This analysis helps me see how far we can help prescribers while still going through PRREG.
 
 ## Conclusion: PRREG improves the portal, not the boundary
 
 PRREG is an important change from the old prescribing module. The observed structure is more modern, more readable and closer to the actual domain of prescribing. The free-text field is not just a visual control: behind it are search, association, checks, partitioning and preparation of the act. Errors also surface through more specific interfaces.
 
-For MediFlow, as long as the available channel remains the authenticated web app, the correct strategy is assisted handoff. It can open the right context, reduce double entry, keep a clear local audit and reconcile only what the operator confirms. It cannot intervene in portal timeouts, store regional secrets or treat observed endpoints as contracts. Direct integration would be a different path, to be documented and authorised with SISS. The improvement is concrete: PRREG can make the regional part of the work less cumbersome. The limit is equally concrete: SISS retains authority over the act and, when the portal stops, that block still falls on the person who has to prescribe.
+For MediFlow, as long as the available channel remains the authenticated web app, the correct strategy is assisted handoff. It can open the right context, reduce double entry, keep a clear local audit and reconcile only what the operator confirms. It cannot intervene in portal timeouts, store regional secrets or treat observed endpoints as contracts. Direct integration would be a different path, to be documented and authorised with SISS. PRREG can make the regional part of the work less cumbersome. SISS retains authority over the prescription, and if the portal gets stuck, so does the prescriber.
