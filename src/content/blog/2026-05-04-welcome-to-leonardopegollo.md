@@ -8,23 +8,22 @@ lang: en
 translation: "2026-05-04-benvenuto"
 ---
 
-This is the first post on a blog that should have existed some time ago.
-I have been putting it off for too long, and it is time to take the plaster off.
+This is the first post on a blog I should have started ages ago.
+I’ve put it off long enough. Time to pull the plaster off.
 
 ## What will be here
 
-Three things, in order of likelihood.
+I have three kinds of posts in mind, more or less in this order.
 
 **Working notes from public health.** Indicators, queries, prescribing-appropriateness
-criteria, data quality and audit. Things I end up building or rebuilding every week,
-and for which I almost never find a good, concise explanation anywhere else.
+criteria, data quality and audit. Stuff I end up building or rebuilding every week and can hardly ever find
+explained well in a few words elsewhere.
 
 **Product reflections on [MediFlow](https://getmediflow.dev/en).** Architectural decisions,
-trade-offs and why I chose one thing instead of another. No marketing. The most useful
-thing I can do with a blog is explain honestly why a choice makes sense, even when
-someone could quite reasonably choose differently.
+trade-offs and why I chose one thing instead of another. No marketing. I’d like to explain why a choice makes sense, even when
+someone else might have good reasons for choosing differently.
 
-**More scattered pieces.** Things I read, tools I use and the occasional technical
+**Then a few odds and ends.** Things I read, tools I use and the occasional technical
 digression. Nothing compulsory, no fixed schedule.
 
 ## What will not be here
@@ -35,9 +34,8 @@ the [RSS feed](/en/rss.xml). It still works perfectly well in 2026.
 
 ## A note on style
 
-I try to keep each post under a thousand words. When I need to be longer, I split it
-into parts. No baroque formatting, no grocery-list bullet points, no emoji at the start
-of a paragraph. Dry English, a little technical language where it helps, always
+I try to keep each post under a thousand words. When it won’t fit, I split the post into parts. No baroque formatting, no grocery-list bullet points, no emoji at the start
+of a paragraph. Plain English, a little technical language where it helps, always
 explained the first time.
 
-Enjoy the reading.
+Happy reading.
