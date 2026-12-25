@@ -1,6 +1,7 @@
 ---
-title: "Towards MediFlow 0.8.6: making room for clinical work"
-description: "Records, documents, local models and the Mac: what changes in the version in preparation and what we have tried so far."
+title: "Testing MediFlow 0.8.6 on the Mac"
+description: "We asked a local model to summarise a report and Mini to suggest follow-up care. In the second test, the suggestion came back empty because the patient had no outstanding tasks."
+chiosa: "I’d like to go straight from a summary to the line I need in the original report."
 pubDate: 2026-09-07
 tags: ["mediflow", "development"]
 draft: false
@@ -8,70 +9,42 @@ lang: en
 translation: "2026-09-07-mediflow-086"
 ---
 
-Version 0.8.6 starts from a concrete problem: finding useful information without
-moving through too many panels. One click opens the record; diary, documents and
-summary have distinct jobs. Navigation can sit at the top or in the sidebar.
+If something in a summary doesn’t sound right, I want the original report to hand. That’s one of the things we’ve been testing locally as we work on 0.8.6.
 
-The version is still in preparation. This is a preview of local work, not an
-announcement of a release that has already been published.
+One click on the patient list opens the record. Clinical notes, documents and the summary each have their own space. You can put the navigation at the top or in the sidebar.
 
 ![List of patients in the MediFlow 0.8.6 Web preview](/images/mediflow-086/worklist.png)
 
-*Web app screen, with invented patients. The interface is still under review.*
+*The patients are fictional. We’re still revising the Web interface.*
 
 ## From the record to the document
 
-The record separates personal details, diagnoses and administration. In documents,
-uploading, consulting and summarising follow the same path: the original report
-remains reachable even when you are reading a summary.
+We’ve separated personal details, diagnoses and administration. I can ask for a summary in the same place I upload and read a report.
 
-We obtained a summary with a local Ollama model, starting from an invented PDF. The
-result contains a reference back to the document it came from: it lets you return to
-the original passage and check it. A successful test on that document does not
-guarantee the quality of answers on every record.
+We gave a local Ollama model a fictional PDF to summarise. The summary linked back to the document so we could check the original passage. This tells us very little about the quality of the answers we’d get on other records.
 
 ## Choosing what to activate
 
-Settings distinguish intelligent functions from reference catalogues. For each
-function you can choose a model; the record remains usable without AI. AIFA updates
-from the official source or from a local file. Exemptions go through a preview, with
-a backup before replacement. For WHO, a configured local service allows code search
-and verification; it should not be confused with the curated catalogues already
-present in the apps.
+I can work without AI or choose a model for each feature. The external OpenAI adapter is off by default. Even if I can sign in and see an available model, we still need to verify that it can generate a response from within a clinical feature.
 
-The external OpenAI adapter is disabled by default. A successful login and the
-availability of a model do not, on their own, demonstrate that a clinical function
-is being executed: the generation path remains under verification and is not presented as operational in the product.
+Reference data have their own settings. You can update AIFA from the official source or a local file. You get a preview of exemption data and a backup before anything is replaced. If you configure the local WHO service you can look up and check codes. The curated catalogues included in the apps remain separate.
 
 ## Mini: a test towards 1.0
 
-Mini remains on the 1.0 roadmap, together with Windows, Linux, iOS and iPadOS.
-20 September update: version 0.8.6 consolidates the local/Headless runtime and localhost UI on Mac; native apps remain follow-up work.
-The Mini prototype can start from the terminal together with the Supervisor. Access
-and authorisation happen on the Web; from that point Mini can see the operations
-allowed by MediFlow services, without opening the database directly.
+Mini is still on the list for 1.0, alongside Windows, Linux, iOS and iPadOS.
 
-The local Mac test used the real CLI and Web server from revision
-`493a6123a807`. It searched for the LOINC code for haemoglobin, read open activities
-and prepared a follow-up proposal. The invented patient had no open activities, so
-the list and proposal were empty. A plan of two readings was completed; no Mini
-operation saved clinical changes. At logout, the session processes closed.
+*20 September update.* In 0.8.6 we’re consolidating the local/Headless runtime and the localhost interface on the Mac. Native apps will follow.
 
-This is evidence of the transport and its limits, not a demonstration of clinical
-quality on populated cases or of operation on every platform.
+You can start the Mini prototype alongside the Supervisor from the terminal. Once you sign in and grant access on the Web, Mini can see the operations MediFlow services allow without opening the database directly.
+
+On the Mac we used the CLI and Web server from revision `493a6123a807`. Mini looked up the LOINC code for haemoglobin, read the list of outstanding tasks and prepared a follow-up proposal. Our fictional patient had no outstanding tasks, so both the list and the proposal were empty.
+
+Both planned reads completed. Mini saved no clinical changes and the session processes shut down on logout. This test covers how requests travel and where they stop. We still need to test the other platforms and assess the clinical quality of suggestions when there’s actually something to follow up.
 
 ## Before publication
 
-The Daybreak review led to corrections in PIN-change handling and in the limits of
-JSON requests. In Apple apps, drafts and session changes require their own checks;
-native tests remain distinct from Web tests. Source review is not product
-certification.
+After the Daybreak review we corrected the handling of PIN changes and the limits on JSON requests. Drafts and session changes in the Apple apps need separate tests from the Web version. A code review doesn’t certify the product.
 
-Final checks of the integrated interface and of the localhost and Headless
-path remain. Source, local builds and signed applications have separate deliverables:
-I do not turn them into a promise of complete parity.
+We still have to finish testing the integrated interface, localhost and Headless mode. We distribute source code, local builds and signed apps separately. I can’t guarantee they all have the same features.
 
-The [product screens and presentation](https://getmediflow.dev/en#versione-086) are on
-Get MediFlow. The diagram on the home page shows access to the authoritative node:
-Web, associated apps, Mini and MCP follow distinct paths, with explicit
-authorisations.
+Get MediFlow has [screenshots and an overview](https://getmediflow.dev/en#versione-086). The Web interface, paired apps, Mini and MCP each reach the authoritative node by their own route, with explicit permissions.
