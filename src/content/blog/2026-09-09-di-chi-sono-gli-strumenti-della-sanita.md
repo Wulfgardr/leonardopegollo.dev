@@ -1,7 +1,7 @@
 ---
-title: "Di chi sono gli strumenti della sanità?"
-description: "MediFlow, le operations e la possibilità di immaginare un’infrastruttura pubblica anche nel codice."
-chiosa: "A volte basta poco per iniziare una discussione."
+title: "Di chi è il software della sanità pubblica?"
+description: "Sviluppando MediFlow mi chiedo quanto possiamo incidere sugli strumenti del Servizio sanitario nazionale e chi si prenderebbe cura del codice se fosse pubblico."
+chiosa: "Chi decide come si prescrive?"
 pubDate: 2026-09-09
 tags: ["sanità pubblica", "mediflow", "open source"]
 draft: false
@@ -9,50 +9,48 @@ lang: it
 translation: "2026-09-09-who-owns-the-tools-of-healthcare"
 ---
 
-Sviluppare MediFlow mi interessa perché mi permette di mettere mano agli strumenti che uso tutti i giorni e che a volte do per scontati, proprio perché fanno parte del lavoro in una struttura sanitaria. Una cartella, un prescrittivo, un’interfaccia per consultare un referto: a un certo punto ci si abitua al loro funzionamento e diventa difficile separare il modo in cui sono fatti dal modo in cui immaginiamo quel lavoro.
+A forza di prescrivere nello stesso modo, faccio fatica a distinguere i passaggi che servono per fare una ricetta da quelli che servono per farla con quel particolare prescrittivo. Con la cartella clinica o con il programma che uso per leggere un referto mi succede più o meno la stessa cosa.
 
-Lavorarci è un po’ come mettere le mani nelle operations. Se qualcosa mi ha insegnato il master di management, è proprio a mettere il naso nei processi e negli strumenti che qualificano il lavoro. Se conosciamo meglio gli strumenti con cui lavoriamo, capiamo meglio come funzionano i processi, dove si inceppano e magari ci viene qualche idea in più su come intervenire.
+È uno dei motivi per cui mi diverte sviluppare MediFlow. Se il master di management mi ha insegnato qualcosa, è a mettere il naso nelle operations. Provare a rifare uno strumento che uso tutti i giorni è un modo abbastanza istruttivo di farlo.
 
-Mentre cerco di portare a compimento la 0.8.6, questa riflessione torna spesso. Pensare a come mettere in esercizio responsabilmente uno strumento attraverso cui passano i dati sanitari di una persona porta anche a ragionare su questioni più ampie: la privacy, il controllo dei dati, la responsabilità di maneggiare informazioni così delicate. E secondo me è qui che si incontra anche la scalabilità di un prodotto in sanità: nella possibilità di crescere senza perdere il controllo dei processi e delle responsabilità che si porta dietro.
+Ora che cerco di finire la 0.8.6, ad esempio, mi ritrovo a ragionare su cosa comporti mettere in esercizio una cartella nella quale passano i dati sanitari di una persona. Chi li controlla? Chi risponde di come vengono trattati? Secondo me della scalabilità di un prodotto in sanità fa parte anche la capacità di rispondere a queste domande man mano che aumenta il numero di persone che lo usano.
 
 ## Un progetto amatoriale, una domanda pubblica
 
-MediFlow nasce sicuramente come un progetto amatoriale. Nasce però soprattutto per dare corpo a una domanda: come alimentare il dibattito su una piattaforma sanitaria pubblica e open source, valutabile da sviluppatori e sviluppatrici, ma anche dalle persone che quegli strumenti li utilizzano?
+MediFlow è un progetto amatoriale. Mi piacerebbe che servisse anche a discutere di come si potrebbe fare una piattaforma sanitaria pubblica e open source, sulla quale potessero esprimersi sia gli sviluppatori e le sviluppatrici sia chi ci deve lavorare.
 
-Le aziende si pongono spesso il problema della dipendenza dai grandi fornitori. Il dibattito sulle suite aperte, come OpenOffice o LibreOffice, rispetto a Microsoft è un esempio familiare: ridurre una dipendenza esterna, contenere i costi, avere più controllo sui formati. Non significa che il passaggio sia indolore. I piccoli intoppi di compatibilità esistono e, sommati nell’operatività quotidiana, possono pesare. In sanità, poi, non basta che un file si apra: bisogna anche che le informazioni mantengano il loro significato.
+Si discute da tempo, nelle aziende, se passare da Microsoft ad OpenOffice o LibreOffice per dipendere meno dal fornitore, spendere meno e decidere in quali formati conservare i propri documenti. Chiunque abbia dovuto fare i conti con qualche piccola incompatibilità sa quanto possa pesare, se si ripresenta tutti i giorni. In sanità, ammesso che il file si apra, vorrei essere ragionevolmente sicuro che chi lo legge attribuisca alle informazioni lo stesso significato di chi le ha scritte.
 
-La riflessione su una piattaforma aperta nasce anche da un problema che, secondo me, ci si pone ancora poco. Se rendiamo visibile il codice, anche chi è fuori dal progetto può valutarlo. Perché lo strumento sia sicuro servono comunque persone che leggano il codice, verifiche e manutenzione. Però il controllo può essere più ampio e magari diventa più semplice accogliere i suggerimenti di chi lo usa.
+Se il codice è pubblico posso anche chiedere a qualcuno che non ha partecipato allo sviluppo di andare a vedere come viene trattato quel dato. Bisogna poi che qualcuno lo faccia, che verifichi le modifiche e che si occupi della manutenzione. Magari diventa più semplice anche raccogliere un suggerimento da chi usa il programma.
 
-Uno sviluppo democratico, popolare, potremmo dire, ha qualcosa che riconosco nello spirito del Servizio sanitario nazionale. Purché alla possibilità di contribuire corrispondano responsabilità chiare su cosa viene accettato, mantenuto e messo in esercizio. Aprire il codice è un punto di partenza. Poi c’è da farne uno strumento affidabile.
+C’è qualcosa in questa idea di sviluppo democratico, popolare potremmo dire, che ritrovo nello spirito del Servizio sanitario nazionale. A patto di sapere chi decide cosa accettare e chi si assume la responsabilità di mettere e mantenere in esercizio il software.
 
 ## La robustezza si vede nel lavoro quotidiano
 
-Un altro aspetto è la robustezza d’esercizio. Mi interessa l’idea di uno strumento che permetta di svolgere le operazioni di base anche quando la connessione manca: compilare un referto, esportare i dati di un paziente, utilizzare le codifiche già disponibili sul computer. Le funzioni che richiedono servizi esterni avranno altri vincoli, ma il lavoro essenziale dovrebbe poter continuare.
+Se manca la connessione, mi piacerebbe poter finire un referto, esportare i dati di un paziente ed usare le codifiche che ho già sul computer. Per le funzioni che dipendono da un servizio esterno il discorso ovviamente cambia.
 
-Anche fuori dagli ambienti a basse risorse ci si deve porre il problema. Pensiamo a un gestionale per un’unità di strada, a un’attività della Croce Rossa, a un intervento sul territorio. Sono esempi di situazioni in cui uno strumento del genere potrebbe servire. In quei contesti la validazione di MediFlow è una questione aperta. Che cosa deve restare possibile quando le condizioni non sono quelle ideali?
+Penso ad un’unità di strada, ad un’attività della Croce Rossa o ad un intervento sul territorio. Non occorre andare a cercare un contesto a basse risorse per porsi il problema. Che MediFlow sia adatto a questi usi resta da verificare.
 
-Ragionare in sanità pubblica significa anche entrare nel merito di questi strumenti. Non si può rimanere sempre sui massimi sistemi. Se vogliamo dare una caratterizzazione a una scuola di specialità o a una prospettiva sulla salute, secondo me bisogna mettere insieme la lettura generale e la comprensione di ciò che permette, ogni giorno, di svolgere un servizio.
+Mi chiedo anche quanto spazio diamo, in una scuola di specialità in sanità pubblica, allo studio di ciò che permette materialmente di erogare un servizio. Mi sembra difficile ragionare di organizzazione sanitaria rimanendo sempre sui massimi sistemi.
 
-La proprietà pubblica può riguardare le pareti, il personale e le attività, ma anche l’infrastruttura tecnologica. Immaginare un’infrastruttura regionale, o finanche nazionale, aperta, analizzabile e pubblica significa provare a portare quella responsabilità anche negli strumenti. Il codice aperto può essere una delle condizioni per costruire un’infrastruttura veramente di tutti. La proprietà pubblica richiede anche altro. È una prospettiva che mi sembra nello spirito del sistema salute e anche nello spirito del tempo.
+Possiamo avere pareti, personale ed attività pubbliche. Mi piacerebbe che ci ponessimo il problema della proprietà anche per l’infrastruttura tecnologica, magari regionale o finanche nazionale. Poterne esaminare il codice sarebbe già una delle condizioni per farla davvero di tutti. Da sola, ovviamente, non ne determina la proprietà.
 
 ## Quando il feedback incontra un limite
 
-Io sono prima di tutto un medico e, in secondo piano, un appassionato di tecnologia. Esistono sicuramente persone molto più titolate di me per sviluppare un software o sviscerare questi concetti. Negli anni, però, quando sono stato interpellato nello sviluppo di piattaforme regionali, software o servizi, perché direttamente interessato dal loro utilizzo, mi è stato spesso difficile accettare quanto poco incidessero i feedback.
+Sono prima di tutto un medico e, in seconda battuta, un appassionato di tecnologia. Ci sono persone decisamente più titolate di me per sviluppare software. Negli anni mi è però capitato di essere interpellato, in quanto utilizzatore, nello sviluppo di piattaforme regionali, software e servizi. Mi è spesso riuscito abbastanza difficile accettare quanto poco incidessero i nostri suggerimenti.
 
-Come per tanti colleghi e colleghe, il bisogno era reale. Quanto alla mia opinione, non pensavo dovesse avere chissà quali conseguenze. Eppure esaudire certe richieste sembrava incontrare limiti tecnici molto importanti. Da utilizzatore non sempre potevo sapere quanto dipendesse dalla tecnologia, dai contratti, dalle risorse o dalle priorità. Restava comunque quella distanza fra un’esigenza concreta e la possibilità di darle una risposta.
+Non pensavo che la mia opinione dovesse avere chissà quali conseguenze. Il bisogno però c’era, per me come per tanti colleghi e colleghe. A volte sembrava che per esaudire una richiesta ci fossero ostacoli tecnici enormi. Da dove stavo io era difficile capire quanto dipendesse dalla tecnologia e quanto dai contratti, dalle risorse o dalle priorità.
 
-Gli strumenti di sviluppo assistito permettono oggi di portare nel mondo reale idee che prima avrebbero richiesto tempo, denaro e competenze difficili da mettere insieme. Se si è sufficientemente informati e anche un filo volenterosi nello studiare qualcosa al di fuori del proprio campo, si possono ottenere risultati soddisfacenti. Non viene meno la necessità di capire cosa si sta costruendo, di verificarlo e di riconoscerne i limiti. Cambia però la possibilità di provarci.
+Oggi, con gli strumenti di sviluppo assistito e con un filo di buona volontà nel mettersi a studiare cose che esulano dal proprio mestiere, si può provare a realizzare un’idea per la quale prima sarebbe stato difficile mettere insieme competenze, tempo e denaro. Resta a me capire cosa ho fatto, dove può non funzionare e come verificarlo.
 
-La raffinatezza che riesco a esplorare oggi nello sviluppo mi interessa anche quando non riguarda direttamente una funzione rivolta al paziente. Può riguardare l’architettura, l’infrastruttura, il modo in cui le informazioni vengono gestite, come un’interfaccia serve un contenuto e come dialogano le strutture che raccolgono dati. Sono aspetti meno visibili, ma qualificano profondamente il lavoro.
+Fra l’altro, alcune delle cose che mi appassionano di più il paziente probabilmente non le vedrà mai. Penso a come dialogano fra loro le strutture che raccolgono i dati e a quanto di quel lavoro serva perché un’informazione compaia nel posto giusto della cartella.
 
 ## Ridurre la distanza
 
-La sanità e il settore pubblico vivono spesso a una certa distanza dai boati delle grandi innovazioni tecnologiche. A torto o a ragione, quel ritardo permette da un lato di digerire alcuni fenomeni e dall’altro limita l’impatto che potrebbero avere tecnologie nuove. I sistemi intelligenti devono entrare nella discussione anche per ridare spazio a chi lavora: personale sanitario e amministrativo, operatori e operatrici, oltre naturalmente al paziente.
+I boati delle innovazioni tecnologiche arrivano spesso un po’ attutiti nella sanità e nella pubblica amministrazione. Ci danno il tempo di digerire qualche novità, a volte anche di perderne parte dei benefici. Dei sistemi intelligenti mi interessa fra l’altro la possibilità che diano più voce a chi lavora nei servizi, personale sanitario ed amministrativo, e naturalmente ai pazienti.
 
-L’Unione europea si muove. Lo [European Health Data Space](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en) è un riferimento concreto per il controllo e lo scambio dei dati sanitari, con un’applicazione progressiva. Non è un programma per rendere open source tutta la sanità, e un progetto individuale non ne rappresenta automaticamente un’implementazione conforme. È però parte di quel quadro più ampio con cui vale la pena confrontarsi.
+Sul controllo e lo scambio dei dati sanitari abbiamo già un riferimento europeo, lo [European Health Data Space](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en), che si applicherà progressivamente. Non prevede di rendere open source tutta la sanità e da quanto ho scritto non discende alcuna conformità di MediFlow.
 
-La cosa che trovo bella è la possibilità di ridurre la distanza fra le intenzioni e i disegni prodotti da organismi autorevoli e le idee dei singoli. Portare un’idea in una forma che possa essere mostrata, condivisa, discussa. Avere qualcosa di concreto su cui ragionare insieme, anche per capire dove non funziona.
+Trovo bella l’idea che fra i disegni di un organismo di queste dimensioni e quello che può fare un singolo ci sia un po’ meno distanza. Posso far vedere come ho immaginato una cartella e qualcuno può spiegarmi, cartella alla mano, perché non funzionerebbe.
 
-Molto dipende dalla forza dell’idea e dalla qualità dell’implementazione. E il valore che io vedo in MediFlow può essere condizionato dal fatto che sono io a svilupparlo. Anche se il risultato non fosse abbastanza soddisfacente, però, penso che ci sarebbe già un merito nelle domande che riesce a far nascere. A volte basta poco per iniziare una discussione.
-
-Per me MediFlow è anche questo: un modo per mettere le mani nelle operations e, da lì, tornare a una domanda più grande. Quanto dovrebbe essere pubblica la sanità anche negli strumenti attraverso cui lavora?
+Può benissimo darsi che MediFlow mi sembri così interessante perché lo sto sviluppando io. Se anche alla fine venisse piuttosto male, mi piacerebbe che fosse servito almeno a discutere di quanto debba essere pubblica la sanità anche negli strumenti con cui lavora.

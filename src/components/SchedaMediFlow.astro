@@ -12,8 +12,8 @@ const { lang = 'it' } = Astro.props;
 const en = lang === 'en';
 const mediflow = testiMediflow[lang];
 const description = en
-  ? 'MediFlow is a free and open-source medical record for outpatient practice and community healthcare.'
-  : "MediFlow è una cartella clinica gratuita e a codice aperto per l’ambulatorio e la medicina territoriale.";
+  ? 'A look at MediFlow, the free, open-source medical record system I’m developing for outpatient clinics and community care.'
+  : "Una schermata e il codice di MediFlow, la cartella clinica gratuita che sviluppo per l’ambulatorio e la medicina territoriale.";
 const source = `https://github.com/Wulfgardr/mediflow/tree/${catture.sourceCommit}`;
 const revisione = catture.sourceCommit.slice(0, 8);
 const { version } = catture;
@@ -35,7 +35,7 @@ const dataCattura = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { dateStyle:
         <div class="prosa">
           <p>{mediflow.presentazione}</p>
           <div class="azioni">
-            <a class="primario" href={en ? 'https://getmediflow.dev/en' : 'https://getmediflow.dev'}>{en ? 'Discover MediFlow' : 'Scopri MediFlow'} <span aria-hidden="true">↗</span></a>
+            <a class="primario" href={en ? 'https://getmediflow.dev/en' : 'https://getmediflow.dev'}>{en ? 'Project website' : 'Sito del progetto'} <span aria-hidden="true">↗</span></a>
             <a class="rimando" href="https://github.com/Wulfgardr/mediflow">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -52,11 +52,11 @@ const dataCattura = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { dateStyle:
             width={2000}
             height={1250}
             loading="lazy"
-            alt={en ? `Patient record with invented data in MediFlow ${version} (development build).` : `Scheda paziente con dati inventati in MediFlow ${version} (versione di sviluppo).`}
+            alt={en ? `Patient record with fictional data in MediFlow ${version} (development build).` : `Scheda paziente con dati inventati in MediFlow ${version} (versione di sviluppo).`}
           />
         </a>
         <figcaption>
-          {en ? `MediFlow ${version} in development, with invented data.` : `MediFlow ${version} in sviluppo, con dati inventati.`}
+          {en ? `MediFlow ${version} in development, with fictional data.` : `MediFlow ${version} in sviluppo, con dati inventati.`}
           {' '}<time datetime={catture.capturedOn}>{dataCattura}</time> · <a href={source}><code>{revisione}</code></a>
         </figcaption>
       </figure>

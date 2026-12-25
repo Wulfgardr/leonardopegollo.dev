@@ -31,30 +31,28 @@ const alt = en
   {en ? (
     <>
     <h1>Leonardo Pegollo, district doctor in Milan.</h1>{' '}
-    <p class="seguito">I work with complex patients, home care and community healthcare; when a problem keeps coming back, I try to put it back in order.</p>
-    <p>I am a doctor first and a technology enthusiast second.</p>
+    <p class="seguito">I work with patients who have complex needs and help arrange care at home.</p>
+    <p>I’m also a technology enthusiast, and I develop medical record software.</p>
     </>
   ) : (
     <>
     <h1>Leonardo Pegollo, medico di distretto a Milano.</h1>{' '}
-    <p class="seguito">Lavoro con pazienti complessi, domiciliarità e sanità territoriale; quando un problema ritorna spesso, provo a rimetterlo in ordine.</p>
-    <p>Io sono prima di tutto un medico e, in secondo piano, un appassionato di tecnologia.</p>
+    <p class="seguito">Mi occupo di pazienti complessi e di cure a domicilio.</p>
+    <p>Sono anche un appassionato di tecnologia e sviluppo una cartella clinica.</p>
     </>
   )}
 
   <Cagnolina nome="Minnie" alt={alt.minnie} width={640} height={854} loading="eager" />
 
   {en ? (
-    <p><a href="/en/mediflow">MediFlow</a> certainly began as an amateur project. It is a <span class="termine">local-first</span> medical record, free and open source. It keeps the archive on your computer and works even without artificial intelligence. {testiMediflow.en.stato}</p>
+    <p>It’s called <a href="/en/mediflow">MediFlow</a>. It’s free, open source and <span class="termine">local-first</span>. The records stay on your computer. AI is optional. {testiMediflow.en.stato}</p>
   ) : (
-    <p><a href="/mediflow">MediFlow</a> nasce sicuramente come un progetto amatoriale. È una cartella clinica <span class="termine">local-first</span>, gratuita e a codice aperto. Tiene l'archivio sul tuo computer e funziona anche senza intelligenza artificiale. {testiMediflow.it.stato}</p>
+    <p>La mia cartella si chiama <a href="/mediflow">MediFlow</a>. È gratuita, a codice aperto e <span class="termine">local-first</span>. L’archivio rimane sul computer e si può lavorare anche senza AI. {testiMediflow.it.stato}</p>
   )}
 
   <section aria-labelledby="note">
     <h2 id="note">{en ? 'Notes.' : 'Note.'}</h2>{' '}
-    <p class="seguito">{en
-      ? 'No fixed schedule. When I have something to say that stands up to rereading, I write it.'
-      : 'Niente cadenza fissa. Quando ho qualcosa da dire che regge alla rilettura, lo scrivo.'}</p>
+    <p class="seguito">{en ? 'I write about public health and the software we use at work.' : 'Ogni tanto scrivo di sanità pubblica e dei programmi che usiamo al lavoro.'}</p>
 
     <ul role="list">
       {posts.map(({ id, data }) => (
@@ -75,11 +73,11 @@ const alt = en
   <div class="coda">
     <Cagnolina nome="Lizzie" alt={alt.lizzie} width={640} height={854} />
     {en ? (
-      <p>To write to me, in decreasing order of formality: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Two lines work as well as twenty.</p>
-      <p>No tracking cookies, no analytics, no newsletter with a double opt-in that then ends up in spam. If you want to follow along, there is the <a href="/en/rss.xml">RSS feed</a>. It still works perfectly well in 2026.</p>
+      <p>You can reach me by <a href="mailto:hello@leonardopegollo.dev">email</a>, on <a href="https://x.com/leonardopegollo">X</a> or on <a href="https://github.com/Wulfgardr">GitHub</a>.</p>
+      <p>No tracking cookies, analytics or newsletter. The <a href="/en/rss.xml">RSS feed</a> still works perfectly well in 2026.</p>
     ) : (
-      <p>Per scrivermi, in ordine di formalità decrescente: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Due righe vanno bene quanto venti.</p>
-      <p>Niente cookie di tracciamento, niente analytics, niente newsletter con doppio opt-in che poi finisce nello spam. Se vuoi seguire, c'è il <a href="/rss.xml">feed RSS</a>. Funziona ancora benissimo nel 2026.</p>
+      <p>Puoi scrivermi per <a href="mailto:hello@leonardopegollo.dev">email</a>, su <a href="https://x.com/leonardopegollo">X</a> o su <a href="https://github.com/Wulfgardr">GitHub</a>.</p>
+      <p>Niente cookie di tracciamento, analytics o newsletter. Il <a href="/rss.xml">feed RSS</a> funziona ancora benissimo nel 2026.</p>
     )}
   </div>
 </div>

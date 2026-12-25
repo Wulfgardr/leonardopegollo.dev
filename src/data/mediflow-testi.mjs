@@ -4,17 +4,17 @@ const pubblicata = stato.stage === 'published';
 
 export const testiMediflow = {
   it: {
-    presentazione: "MediFlow è una cartella clinica gratuita e a codice aperto per l'ambulatorio e la medicina territoriale. Tiene l'archivio sul tuo computer e funziona anche senza intelligenza artificiale.",
+    presentazione: "Sviluppo MediFlow per l’ambulatorio e la medicina territoriale. È una cartella clinica gratuita e a codice aperto. L’archivio resta sul computer e le funzioni di intelligenza artificiale sono facoltative. Il progetto non ha una certificazione né una validazione clinica.",
     stato: pubblicata
-      ? `La ${stato.published} è pubblicata.`
-      : `Oggi è pubblicata la ${stato.published}. La ${stato.upcoming} è in preparazione.`,
+      ? `È disponibile la versione ${stato.published}.`
+      : `È disponibile la ${stato.published}. La ${stato.upcoming} è in preparazione.`,
     nota: pubblicata ? { testo: 'Nota di rilascio →', url: stato.releaseUrl } : null,
   },
   en: {
-    presentazione: 'MediFlow is a free and open-source medical record for outpatient practice and community healthcare. It keeps the archive on your computer and works even without artificial intelligence.',
+    presentazione: 'I’m developing MediFlow for outpatient clinics and community care. It’s a free, open-source medical record system. Records stay on your computer and AI features are optional. MediFlow has not been certified or clinically validated.',
     stato: pubblicata
       ? `Version ${stato.published} is available.`
-      : `Version ${stato.published} is currently available. Version ${stato.upcoming} is in preparation.`,
+      : `Version ${stato.published} is available. I’m working on ${stato.upcoming}.`,
     nota: pubblicata ? { testo: 'Release notes →', url: stato.releaseUrl } : null,
   },
 };

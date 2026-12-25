@@ -7,14 +7,14 @@ const sezioni = {
   interessi: 'La cosa che mi diverte di più',
   sito: 'Perché un sito',
   contenuti: 'Cosa troverai qui',
-  collaborazioni: 'Collaborazioni delimitate',
+  collaborazioni: 'Collaborazioni',
   strumenti: 'Strumenti che uso',
   scrivermi: 'Come scrivermi',
 };
 ---
 <BaseLayout
   title="Chi sono"
-  description="Leonardo Pegollo: medico di distretto a Milano, sanità territoriale, pazienti complessi, domiciliarità. E un applicativo clinico che vuole stare dalla parte di chi lavora."
+  description="Leonardo Pegollo, medico di distretto a Milano. Mi occupo di cure a domicilio e sviluppo MediFlow, una cartella clinica a codice aperto."
   alternates={[{ lang: 'en', path: '/en/about' }, { lang: 'x-default', path: '/about' }]}
   switchPath="/en/about"
   mainClass="biografia"
@@ -24,11 +24,7 @@ const sezioni = {
       <h1>Leonardo Pegollo</h1>
       <div class="presentazione prosa">
         <p>
-          Medico di distretto a Milano. Sanità territoriale, pazienti complessi,
-          domiciliarità. Nel lavoro clinico di oggi dati, prevenzione, medicina
-          d'iniziativa e codice assistito entrano nello stesso campo: non come
-          identità separata, ma come modi per ridurre attrito e tenere insieme
-          informazioni, persone, decisioni.
+          Faccio il medico di distretto a Milano. Mi occupo anche di prevenzione e medicina d’iniziativa. Sviluppo MediFlow, un progetto amatoriale.
         </p>
 
         <SocialLinks />
@@ -46,17 +42,10 @@ const sezioni = {
           <h2 id="lavoro">{sezioni.lavoro}</h2>
           <div class="prosa">
             <p>
-              Faccio il medico di distretto. Da sempre lavoro su <b>sanità territoriale</b>,
-              <b>pazienti complessi</b> e <b>domiciliarità</b>: la parte di sistema dove la
-              cura non si esaurisce con la prescrizione, ma comincia lì. È un mestiere fatto
-              di percorsi, di reti, di transizioni fra ospedale e territorio, di tempo speso
-              a tenere insieme pezzi che altrove si parlano poco.
+              Lavoro da sempre nella <b>sanità territoriale</b>. Per molti <b>pazienti complessi</b> la prescrizione è l’inizio del lavoro. Penso, ad esempio, a tutto quello che occorre fare perché, una volta dimessi dall’ospedale, possano proseguire le <b>cure a domicilio</b>.
             </p>
             <p>
-              Sono fresco di <b>master in gestione delle aziende sociosanitarie</b>. Mi ha
-              lasciato addosso un certo modo di guardare i processi: cercare i punti dove
-              un servizio si rompe, capire chi paga davvero quel costo, provare a
-              ridisegnarlo prima che il costo diventi cronico.
+              Del <b>master in gestione delle aziende sociosanitarie</b> mi è rimasta l’abitudine di chiedermi, quando un servizio si inceppa, chi ne paghi le conseguenze e cosa si possa cambiare.
             </p>
           </div>
         </section>
@@ -65,16 +54,10 @@ const sezioni = {
           <h2 id="interessi">{sezioni.interessi}</h2>
           <div class="prosa">
             <p>
-              Mi interessa il punto in cui operatività clinica, dati e piccoli applicativi
-              possono parlarsi davvero. Ragionare su cosa fare, come farlo, e
-              <b>come renderlo pratico</b>. Inizialmente per me. Poi, se viene bene,
-              per chiunque voglia uno strumento per gestire la propria attività clinica.
+              Mi diverte prendere un problema che ho in ambulatorio e provare a risolverlo con un piccolo applicativo. La parte interessante viene quando devo <b>usarlo io</b>.
             </p>
             <p>
-              È anche il principio di una buona pratica di <em>service redesign</em>:
-              fare prototipi piccoli, provarli con chi ci lavora ogni giorno, correggerli
-              senza innamorarsi troppo dell'idea iniziale. Lo faccio anche con me stesso,
-              e lo posso raccontare con cognizione di causa.
+              È un esercizio di <em>service redesign</em> che consiglio anche a me stesso. Si fa un prototipo, lo si prova con chi ci deve lavorare e possibilmente ci si affeziona poco alla prima idea.
             </p>
           </div>
         </section>
@@ -83,11 +66,7 @@ const sezioni = {
           <h2 id="sito">{sezioni.sito}</h2>
           <div class="prosa">
             <p>
-              Perché fermarsi a costruire un applicativo solo "per sé" sarebbe un peccato.
-              Vorrei provare a scrivere cosa significa fare sanità quando il tempo fra
-              domanda, dato e prototipo si accorcia molto. I dati clinici non sono
-              opinioni. Le scelte di topologia non sono dettagli di stile. Le regole non
-              sono ostacoli al prodotto: sono il prodotto.
+              Oggi posso passare abbastanza rapidamente da un’idea ad una cartella clinica da far vedere ad altri. Mi interessa discutere anche di quello che dalla schermata si capisce poco, ad esempio dove finiscono i dati di una visita e chi può leggerli.
             </p>
           </div>
         </section>
@@ -96,16 +75,10 @@ const sezioni = {
           <h2 id="contenuti">{sezioni.contenuti}</h2>
           <div class="prosa">
             <p>
-              Per ora la <a href="/mediflow">presentazione di MediFlow</a>.
-              Da qui in avanti il <a href="/blog">blog</a> raccoglierà note di
-              lavoro su privacy, topologia delle app cliniche, governance dei flussi,
-              prototipizzazione partecipata, qualità dei dati, integrazione con SISS/FSE,
-              e qualche pezzo più libero su come si studia, si decide e si sbaglia in
-              sanità territoriale.
+              Nella pagina di <a href="/mediflow">MediFlow</a> trovi una schermata e il link al codice. Nel <a href="/blog">blog</a> racconto fra l’altro cosa succede quando provo a far dialogare la cartella con il SISS.
             </p>
             <p>
-              Niente cadenza fissa. Niente clickbait. Quando ho qualcosa da dire che
-              regge alla rilettura, lo scrivo.
+              Ogni tanto scrivo anche di come si studia e si sbaglia in sanità pubblica.
             </p>
           </div>
         </section>
@@ -114,8 +87,7 @@ const sezioni = {
           <h2 id="collaborazioni">{sezioni.collaborazioni}</h2>
           <div class="prosa">
             <p>
-              Mi interessano collaborazioni su AI in health e public sector, con problemi
-              definiti, fonti tracciabili e criteri di verifica espliciti.
+              Mi interessa lavorare con chi usa l’AI in sanità e nella pubblica amministrazione. Vorrei capire quale problema vogliamo risolvere, da dove vengono i dati e come verificheremo il risultato.
             </p>
           </div>
         </section>
@@ -124,9 +96,7 @@ const sezioni = {
           <h2 id="strumenti">{sezioni.strumenti}</h2>
           <div class="prosa">
             <p>
-              SQL, Python e R per leggere dati e fare ordine. TypeScript, Astro e altri
-              strumenti web quando serve. In MediFlow progetto, dirigo e rivedo: gran
-              parte del codice la scrivono Codex e Claude Code su mie istruzioni.
+              Uso SQL, Python e R per analizzare i dati, TypeScript e Astro per il web. In MediFlow progetto, dirigo e rivedo: gran parte del codice la scrivono Codex e Claude Code su mie istruzioni.
             </p>
           </div>
         </section>
@@ -135,21 +105,18 @@ const sezioni = {
           <h2 id="scrivermi">{sezioni.scrivermi}</h2>
           <div class="prosa">
             <p>
-              Tre canali, in ordine di formalità decrescente: email, X, GitHub.
+              Puoi scrivermi per email, su X o su GitHub.
             </p>
             <SocialLinks />
             <p>
-              Vai dritto al punto: due righe vanno bene quanto venti, basta che si
-              capisca cosa cerchi. Rispondo nel giro di pochi giorni quando non sono
-              in trincea operativa.
+              Bastano due righe per spiegarmi cosa hai in mente. Lavoro permettendo, rispondo nel giro di qualche giorno.
             </p>
           </div>
         </section>
 
         <div class="chiusura">
           <p>
-            Questa pagina è scritta in prima persona da me e poi riasciugata.
-            Se trovi un'inesattezza nei dettagli professionali, scrivimi.
+            Se ho lasciato qualche imprecisione nella parte che riguarda il mio lavoro, segnalamela.
           </p>
         </div>
       </div>
