@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import Cagnolina from '~/components/Cagnolina.astro';
+import { testiMediflow } from '~/data/mediflow-testi.mjs';
+
+interface Props {
+  lang: 'it' | 'en';
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const prefix = en ? '/en' : '';
+const posts = (await getCollection('blog'))
+  .filter(({ data }) => (import.meta.env.INCLUDE_DRAFTS === 'true' || !data.draft) && data.lang === lang)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const notaDiEris = posts.find(({ data }) => data.tags.includes('siss'))?.id;
+const mese = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { month: 'long', year: 'numeric' });
+const alt = en
+  ? {
+      minnie: 'Small black and tan dog sitting on a cushion printed with little dogs.',
+      eris: 'Long-haired chihuahua in a purple padded coat, yawning on an armchair.',
+      lizzie: 'White dog with a tan patch looking up from beside the table.',
+    }
+  : {
+      minnie: 'Cagnolina nera e focata seduta su un cuscino a stampa di cagnolini.',
+      eris: 'Chihuahua a pelo lungo in piumino viola che sbadiglia su una poltrona.',
+      lizzie: 'Cagnolina bianca con macchie fulve che guarda in su accanto al tavolo.',
+    };
+---
+<div class="home">
+  {en ? (
+    <>
+    <h1>Leonardo Pegollo, district doctor in Milan.</h1>{' '}
+    <p class="seguito">I work with complex patients, home care and community healthcare; when a problem keeps coming back, I try to put it back in order.</p>
+    <p>I am a doctor first and a technology enthusiast second.</p>
+    </>
+  ) : (
+    <>
+    <h1>Leonardo Pegollo, medico di distretto a Milano.</h1>{' '}
+    <p class="seguito">Lavoro con pazienti complessi, domiciliarità e sanità territoriale; quando un problema ritorna spesso, provo a rimetterlo in ordine.</p>
+    <p>Io sono prima di tutto un medico e, in secondo piano, un appassionato di tecnologia.</p>
+    </>
+  )}
+
+  <Cagnolina nome="Minnie" alt={alt.minnie} width={640} height={854} loading="eager" />
+
+  {en ? (
+    <p><a href="/en/mediflow">MediFlow</a> certainly began as an amateur project. It is a <span class="termine">local-first</span> medical record, free and open source. It keeps the archive on your computer and works even without artificial intelligence. {testiMediflow.en.stato}</p>
+  ) : (
+    <p><a href="/mediflow">MediFlow</a> nasce sicuramente come un progetto amatoriale. È una cartella clinica <span class="termine">local-first</span>, gratuita e a codice aperto. Tiene l'archivio sul tuo computer e funziona anche senza intelligenza artificiale. {testiMediflow.it.stato}</p>
+  )}
+
+  <section aria-labelledby="note">
+    <h2 id="note">{en ? 'Notes.' : 'Note.'}</h2>{' '}
+    <p class="seguito">{en
+      ? 'No fixed schedule. When I have something to say that stands up to rereading, I write it.'
+      : 'Niente cadenza fissa. Quando ho qualcosa da dire che regge alla rilettura, lo scrivo.'}</p>
+
+    <ul role="list">
+      {posts.map(({ id, data }) => (
+        <li>
+          {id === notaDiEris && <Cagnolina nome="Eris" alt={alt.eris} width={1000} height={750} />}
+          <div class="nota">
+            <a href={`${prefix}/blog/${id}`}>
+              {data.chiosa && <span class="chiosa">{data.chiosa}</span>}
+              <span class="titolo">{data.title}</span>
+            </a>
+            <time datetime={data.pubDate.toISOString().slice(0, 10)}>{mese.format(data.pubDate)}</time>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="coda">
+    <Cagnolina nome="Lizzie" alt={alt.lizzie} width={640} height={854} />
+    {en ? (
+      <p>To write to me, in decreasing order of formality: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Two lines work as well as twenty.</p>
+      <p>No tracking cookies, no analytics, no newsletter with a double opt-in that then ends up in spam. If you want to follow along, there is the <a href="/en/rss.xml">RSS feed</a>. It still works perfectly well in 2026.</p>
+    ) : (
+      <p>Per scrivermi, in ordine di formalità decrescente: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Due righe vanno bene quanto venti.</p>
+      <p>Niente cookie di tracciamento, niente analytics, niente newsletter con doppio opt-in che poi finisce nello spam. Se vuoi seguire, c'è il <a href="/rss.xml">feed RSS</a>. Funziona ancora benissimo nel 2026.</p>
+    )}
+  </div>
+</div>
+
+<style>
+  .home {
+    --bordo: clamp(1.25rem, 4vw, 3rem);
+    max-inline-size: 62rem;
+    padding: clamp(2rem, 5vw, 4rem) var(--bordo) clamp(3rem, 6vw, 5rem);
+    font: 1.375rem/1.5 var(--voce-testo);
+    text-wrap: pretty;
+  }
+
+  p {
+    margin-block-end: 1.25rem;
+  }
+
+  h1, h2 {
+    display: inline;
+    color: var(--inchiostro);
+    font: 650 1em/1.5 var(--voce-testo);
+    letter-spacing: 0;
+  }
+
+  .seguito {
+    display: inline;
+  }
+
+  .seguito + p {
+    margin-block-start: 1.25rem;
+  }
+
+  section {
+    margin-block-start: 3rem;
+  }
+
+  ul {
+    margin-block-start: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-block-end: 1.9rem;
+  }
+
+  .nota {
+    display: flow-root;
+  }
+
+  li a {
+    text-decoration: none;
+  }
+
+  .chiosa {
+    display: block;
+    color: var(--inchiostro);
+    font-size: 2.125rem;
+    line-height: 1.14;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  .titolo {
+    font-size: 1.1875rem;
+    text-decoration: underline;
+    text-decoration-thickness: .075em;
+    text-underline-offset: .2em;
+  }
+
+  li a:hover .chiosa {
+    color: var(--accento);
+  }
+
+  time {
+    margin-inline-start: .4rem;
+    color: var(--inchiostro-2);
+    font: .875rem/1.4 var(--voce-utilita);
+    white-space: nowrap;
+  }
+
+  .coda {
+    display: flow-root;
+    margin-block-start: 3.5rem;
+  }
+
+  @media (max-width: 41rem) {
+    .home {
+      font-size: 1.1875rem;
+    }
+
+    .chiosa {
+      font-size: 1.625rem;
+    }
+
+    .titolo {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

@@ -1,73 +1,12 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import NoteList from '~/components/NoteList.astro';
-import { getCollection } from 'astro:content';
-import ImmagineTema from '~/components/ImmagineTema.astro';
-import { testiMediflow } from '~/data/mediflow-testi.mjs';
-
-const posts = (await getCollection('blog'))
-  .filter((post) => (import.meta.env.INCLUDE_DRAFTS === 'true' || !post.data.draft) && post.data.lang === 'en')
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+import Home from '~/components/Home.astro';
 ---
-
 <BaseLayout
   title="leonardopegollo.dev"
   lang="en"
   description="Leonardo Pegollo: a district doctor in Milan. Community healthcare, data, local-first clinical software and technology used with judgement."
   alternates={[{ lang: 'it', path: '/' }, { lang: 'x-default', path: '/' }]}
-  mainClass="home"
 >
-  <section class="fascia frontespizio" aria-labelledby="titolo-home">
-    <div class="gabbia">
-      <hgroup>
-        <h1 id="titolo-home">Leonardo Pegollo<span class="punto" aria-hidden="true"></span></h1>
-        <p class="sottotitolo">doctor, data and clinical work today.</p>
-      </hgroup>
-      <div class="apertura-testo">
-        <div class="prosa">
-          <p>
-            I work as a district doctor. I work with complex patients, home care and
-            community healthcare; when a problem keeps coming back, I try to put it
-            back in order: data, code when it helps, a more repeatable way to reach an
-            answer. That is where <a href="/en/mediflow">MediFlow</a>{' '}
-            comes from: a <span class="termine">local-first</span> medical record that keeps the
-            authoritative record on the computer of the person providing care. The work
-            on the Intelligence Fabric starts from the same idea: not deciding in the
-            abstract that everything must be local or cloud-based, but choosing each time
-            according to the work, the data and the risk.
-          </p>
-          <p>
-            In today's clinical work, tools matter: prevention, proactive care and
-            AI-assisted code. They can shorten the distance between data, people and
-            decisions, but they ask for humility and review. If they only serve to
-            produce content, they have already missed the point.
-          </p>
-        </div>
-        <ImmagineTema base="/images/fogli" format="svg" width={700} height={445} />
-      </div>
-    </div>
-  </section>
-
-  <section class="fascia fascia-carta progetto" aria-labelledby="mediflow">
-    <div class="gabbia griglia-sezione">
-      <h2 id="mediflow">MediFlow</h2>
-      <div class="prosa">
-        <p>{testiMediflow.en.presentazione}</p>
-        <a class="rimando" href="/en/mediflow">Discover MediFlow <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  {posts.length > 0 && (
-    <section class="fascia fascia-nebbia" aria-labelledby="note">
-      <div class="gabbia">
-        <div class="indice-testa">
-          <h2 id="note">Notes</h2>
-          <a class="rimando" href="/en/blog">All notes <span aria-hidden="true">→</span></a>
-        </div>
-        <NoteList posts={posts} lang="en" heading="h3" />
-      </div>
-    </section>
-  )}
+  <Home lang="en" />
 </BaseLayout>

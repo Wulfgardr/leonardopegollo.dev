@@ -1,6 +1,7 @@
 ---
 title: "Sike-o-fancy: Sanità Pubblica, we have a problem!"
 description: "Riflessioni verosimilmente erronee sul falso senso di sicurezza prodotto dagli strumenti intelligenti, sul controcanto dei neo-luddisti e su come tutte le discussioni finiscano nel medesimo paniere."
+chiosa: "Quattro chiacchiere da sotto la doccia, magari con qualche fonte in più di una chiacchiera vera."
 pubDate: 2026-06-29
 tags: ["sanità pubblica", "ai", "metodologia"]
 draft: false

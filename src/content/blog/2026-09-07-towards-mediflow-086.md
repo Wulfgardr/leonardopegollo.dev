@@ -1,6 +1,7 @@
 ---
 title: "Towards MediFlow 0.8.6: making room for clinical work"
 description: "Records, documents, local models and the Mac: what changes in the version in preparation and what we have tried so far."
+chiosa: "Finding the information we need without going through too many panels."
 pubDate: 2026-09-07
 tags: ["mediflow", "development"]
 draft: false

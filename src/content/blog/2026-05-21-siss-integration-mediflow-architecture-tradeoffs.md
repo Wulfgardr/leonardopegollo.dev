@@ -1,6 +1,7 @@
 ---
 title: "SISS integration in MediFlow: architecture and trade-offs"
 description: "An observational reconstruction of the Lombardy prescribing flow: authentication, remote signing, the possibility of dedicated UIs for practice systems and differences from the current SISS portal."
+chiosa: "An electronic prescription looks like a simple process."
 pubDate: 2026-05-21
 tags: ["mediflow", "healthcare", "architecture"]
 draft: false

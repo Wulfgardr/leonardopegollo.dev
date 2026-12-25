@@ -1,6 +1,7 @@
 ---
 title: "SISS parte 2: dentro PRREG, il nuovo prescrittivo regionale"
 description: "Seconda ricostruzione osservazionale sul SISS lombardo: cosa cambia con PRREG, come si muove il browser, dove emergono errori e perché resta un handoff."
+chiosa: "Se il portale si blocca, chi deve prescrivere resta fermo."
 pubDate: 2026-08-11
 tags: ["mediflow", "sanità", "architettura", "siss"]
 draft: false

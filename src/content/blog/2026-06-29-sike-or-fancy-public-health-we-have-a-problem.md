@@ -1,6 +1,7 @@
 ---
 title: "Sike-o-fancy: Public Health, we have a problem!"
 description: "Probably mistaken thoughts on the false sense of security produced by intelligent tools, the neo-Luddite counterpoint and why every discussion ends up in the same basket."
+chiosa: "Shower thoughts, maybe with a few more references than usual."
 pubDate: 2026-06-29
 tags: ["public health", "ai", "methodology"]
 draft: false

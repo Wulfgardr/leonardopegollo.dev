@@ -1,6 +1,7 @@
 ---
 title: "SISS part 2: inside PRREG, the new regional prescribing system"
 description: "A second observational reconstruction of the Lombardy SISS: what changes with PRREG, how the browser moves, where errors emerge and why it remains a handoff."
+chiosa: "If the portal gets stuck, so does the prescriber."
 pubDate: 2026-08-11
 tags: ["mediflow", "healthcare", "architecture", "siss"]
 draft: false

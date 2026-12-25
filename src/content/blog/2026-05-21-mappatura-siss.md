@@ -1,6 +1,7 @@
 ---
 title: "L'integrazione con SISS in MediFlow: architettura e trade-off"
 description: "Una ricostruzione osservazionale del flusso prescrittivo lombardo: autenticazione, firma remota, possibilità di UI dedicate per i gestionali e differenze rispetto all'attuale portale SISS."
+chiosa: "La ricetta dematerializzata sembra un processo banale."
 pubDate: 2026-05-21
 tags: ["mediflow", "sanità", "architettura"]
 draft: false

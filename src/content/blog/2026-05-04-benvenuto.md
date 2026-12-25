@@ -1,6 +1,7 @@
 ---
 title: "Benvenuto su leonardopegollo.dev"
 description: "Cos'è questo posto, cosa ci troverai, perché esiste."
+chiosa: "L’ho rimandato abbastanza, è ora di togliere il cerotto."
 pubDate: 2026-05-04
 tags: ["meta", "annuncio"]
 draft: false

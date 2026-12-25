@@ -282,10 +282,6 @@ main {
   background: var(--carta);
 }
 
-.fascia-nebbia {
-  background: var(--fondo-2);
-}
-
 .griglia-sezione, .apertura-testo {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -317,35 +313,11 @@ main {
   align-items: end;
 }
 
-.home .frontespizio h1, .scheda-progetto h1 {
+.scheda-progetto h1 {
   color: var(--inchiostro);
   font: 750 clamp(3.55rem, 8.7vw, 8.25rem)/.95 var(--voce-utilita);
   letter-spacing: -.067em;
   text-wrap: wrap;
-}
-
-.punto {
-  display: inline-block;
-  inline-size: .145em;
-  block-size: .145em;
-  margin-inline-start: .075em;
-  border-radius: 50%;
-  background: var(--accento);
-}
-
-.home .apertura-testo {
-  margin-block-start: 1.25rem;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-  align-items: center;
-}
-
-.home .apertura-testo .prosa > :not(.sottotitolo) {
-  font: 1rem/1.63 var(--voce-utilita);
-}
-
-.sottotitolo {
-  margin-block-start: clamp(1.25rem, 2.5vw, 2rem);
-  font: 450 clamp(1.625rem, 2.5vw, 2.375rem)/1.12 var(--voce-testo);
 }
 
 .immagine-tema img, .corpo-nota :is(img, picture, figure > svg) {
@@ -361,15 +333,6 @@ main {
   padding-inline: .09em;
   background: var(--traccia);
   box-decoration-break: clone;
-}
-
-.indice-testa {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .75rem 1rem;
-  margin-block-end: 1.25rem;
 }
 
 .rimando, .primario {
@@ -393,7 +356,7 @@ main {
   color: var(--accento-inchiostro);
 }
 
-.sezione .prosa, .progetto .prosa {
+.sezione .prosa {
   color: var(--inchiostro);
 }
 
@@ -685,15 +648,9 @@ code {
 }
 
 @media (max-width: 53rem) {
-  .griglia-sezione, .apertura-testo, .home .apertura-testo, .con-binario {
+  .griglia-sezione, .apertura-testo, .con-binario {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
-  }
-
-  .home .immagine-tema {
-    grid-row: 1;
-    max-inline-size: 32rem;
-    margin-inline: auto;
   }
 
   .binario {
@@ -755,7 +712,7 @@ code {
     font-size: .9375rem;
   }
 
-  .home .frontespizio h1, .scheda-progetto h1 {
+  .scheda-progetto h1 {
     font-size: clamp(3.1rem, 13vw, 4.5rem);
   }
 

@@ -1,6 +1,7 @@
 ---
 title: "Welcome to leonardopegollo.dev"
 description: "What this place is, what you will find here and why it exists."
+chiosa: "I’ve put it off long enough. Time to pull the plaster off."
 pubDate: 2026-05-04
 tags: ["meta", "announcement"]
 draft: false

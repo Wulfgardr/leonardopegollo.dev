@@ -1,6 +1,7 @@
 ---
 title: "Di chi sono gli strumenti della sanità?"
 description: "MediFlow, le operations e la possibilità di immaginare un’infrastruttura pubblica anche nel codice."
+chiosa: "A volte basta poco per iniziare una discussione."
 pubDate: 2026-09-09
 tags: ["sanità pubblica", "mediflow", "open source"]
 draft: false

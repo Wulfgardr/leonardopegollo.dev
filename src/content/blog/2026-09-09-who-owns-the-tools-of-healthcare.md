@@ -1,6 +1,7 @@
 ---
 title: "Who owns the tools of healthcare?"
 description: "MediFlow, everyday operations, and the possibility of building public infrastructure in code as well."
+chiosa: "Sometimes it takes very little to start a discussion."
 pubDate: 2026-09-09
 tags: ["public health", "mediflow", "open source"]
 draft: false
