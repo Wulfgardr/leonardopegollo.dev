@@ -9,7 +9,7 @@ lang: en
 translation: "2026-08-11-prreg-netlog-siss-parte-2"
 ---
 
-> **Methodological note.** For this follow-up to my [account of prescribing in SISS](/en/blog/2026-05-21-siss-integration-mediflow-architecture-tradeoffs/) I read a Chrome NetLog from a live session on **Prescrittivo Regionale (PRREG) Produzione**. I saw only a redacted copy showing host, path, method, status, sequence and timings. I’ve included no cookies, tokens, headers, query strings, payloads, regional identifiers, patient data or clinical content. The endpoint names record what I saw and carry no status as a public specification or integration contract.
+> **Methodological note.** For this follow-up to my [account of prescribing in SISS](/en/blog/2026-05-21-siss-integration-mediflow-architecture-tradeoffs/) I read a Chrome NetLog from a live session on **Prescrittivo Regionale (PRREG) Produzione**. I saw only a redacted copy showing host, path, method, status, sequence and timings. I’ve included no cookies, tokens, headers, query strings, payloads, regional identifiers, patient data or clinical content. The endpoint names record what I saw. They are not a public specification or an integration contract.
 
 If the portal stalls just after I submit a prescription, I want to know whether the region has registered it. That was hard to follow in browser traffic from the old SISS prescribing module. The SPA (Single Page Application) kept calling the same broker, `POST /prescrizione/jsonBroker`.
 

@@ -29,8 +29,8 @@ const showTranslation = translation && (import.meta.env.DEV || import.meta.env.I
 const translationPath = translation
   ? translation.data.lang === 'en' ? `/en/blog/${translation.id}` : `/blog/${translation.id}`
   : undefined;
-const backPath = en ? '/en/blog' : '/blog';
-const switchPath = showTranslation ? translationPath : (en ? '/blog' : '/en/blog');
+const backPath = en ? '/en#note' : '/#note';
+const switchPath = showTranslation ? translationPath : (en ? '/' : '/en');
 const legacyEnglish = en && routePrefix === '/blog';
 const alternates = showTranslation && translationPath
   ? [
@@ -51,38 +51,22 @@ const fmt = (d: Date) =>
   alternates={alternates}
   {switchPath}
 >
-  <article class="article">
-    <header class="fascia frontespizio">
-      <div class="gabbia">
-        <p><a class="rimando" href={backPath}>← {en ? 'All notes' : 'Tutte le note'}</a></p>
-        <div class="meta-nota">
-          {post.data.draft ? (en ? "Draft · " : "Bozza · ") : ""}<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fmt(post.data.pubDate)}</time>
-          {post.data.updatedDate && <span> · {en ? 'updated' : 'aggiornato'} {fmt(post.data.updatedDate)}</span>}
-          {post.data.tags.length > 0 && <span> · {post.data.tags.join(' · ')}</span>}
-        </div>
-        <h1 class="titolo-pagina">{post.data.title}</h1>
-        {post.data.description && <p class="abstract">{post.data.description}</p>}
-      </div>
-    </header>
-    <div class="fascia fascia-carta">
-      <div class="gabbia con-binario">
-        <aside class="binario">
-          {showTranslation && translationPath && <p class="lingua-nota"><a href={translationPath} hreflang={translation.data.lang} lang={translation.data.lang}>{en ? 'Leggi in italiano' : 'Read in English'} →</a></p>}
-          {post.data.translation && sections.length > 0 && (
-            <details class="article-index">
-              <summary>{en ? 'In this note' : 'In questa nota'}</summary>
-              <ul>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
-            </details>
-          )}
-        </aside>
-        <div class="lettura">
-          <div class="corpo-nota prosa">
-            <Content />
-          </div>
-          <p class="ritorno"><a class="rimando" href={backPath}>← {en ? 'Back to all notes' : 'Torna alle note'}</a></p>
-        </div>
-      </div>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="secondario">
+      {post.data.draft ? (en ? 'Draft, ' : 'Bozza, ') : ''}<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fmt(post.data.pubDate)}</time>{post.data.updatedDate && <>, {en ? 'updated' : 'aggiornato'} {fmt(post.data.updatedDate)}</>}
+    </p>
+    {post.data.description && <p><em>{post.data.description}</em></p>}
+    {post.data.translation && sections.length > 0 && (
+      <details>
+        <summary>{en ? 'In this note' : 'In questa nota'}</summary>
+        <ul>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </details>
+    )}
+    <div class="corpo-nota">
+      <Content />
     </div>
+    <p><a href={backPath}>{en ? 'All the other notes' : 'Tutte le altre note'}</a></p>
   </article>
   <script is:inline defer src="/scripts/prreg-flow.js"></script>
 </BaseLayout>

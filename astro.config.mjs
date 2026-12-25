@@ -12,6 +12,12 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: 'hover',
   },
+  redirects: {
+    '/about': '/',
+    '/en/about': '/en',
+    '/blog': '/#note',
+    '/en/blog': '/en#note',
+  },
   build: {
     inlineStylesheets: 'auto',
   },

@@ -39,7 +39,7 @@ You can start the Mini prototype alongside the Supervisor from the terminal. Onc
 
 On the Mac we used the CLI and Web server from revision `493a6123a807`. Mini looked up the LOINC code for haemoglobin, read the list of outstanding tasks and prepared a follow-up proposal. Our fictional patient had no outstanding tasks, so both the list and the proposal were empty.
 
-Both planned reads completed. Mini saved no clinical changes and the session processes shut down on logout. We’ve checked how far requests get. We still need to test the other platforms and assess the clinical quality of suggestions when there’s actually something to follow up.
+Both planned reads completed. Mini saved no clinical changes and the session processes shut down on logout. This test covers how requests travel and where they stop. We still need to test the other platforms and assess the clinical quality of suggestions when there’s actually something to follow up.
 
 ## Before publication
 
@@ -47,4 +47,4 @@ After the Daybreak review we corrected the handling of PIN changes and the limit
 
 We still have to finish testing the integrated interface, localhost and Headless mode. We distribute source code, local builds and signed apps separately. I can’t guarantee they all have the same features.
 
-Get MediFlow has [screenshots and an overview](https://getmediflow.dev/en#versione-086). The diagram on the home page shows how the Web interface, paired apps, Mini and MCP reach the authoritative node, each with its own access route and explicit permissions.
+Get MediFlow has [screenshots and an overview](https://getmediflow.dev/en#versione-086). The Web interface, paired apps, Mini and MCP each reach the authoritative node by their own route, with explicit permissions.

@@ -125,14 +125,14 @@ async function leggiAspetto(page) {
       .filter((el) => visibile(el) && !el.closest('svg,script,style'))
       .flatMap((el) => ['::before', '::after'].map((pseudo) => getComputedStyle(el, pseudo).content))
       .filter((valore) => !['none', 'normal', '""'].includes(valore));
-    const fuoriFoglio = [...document.querySelectorAll('main p, main h1, main h2, main .voce-indice')]
+    const fuoriFoglio = [...document.querySelectorAll('main p, main h1, main h2, main li')]
       .filter((el) => visibile(el) && !el.closest('svg'))
       .filter((el) => {
         const r = el.getBoundingClientRect();
         return r.left < -1 || r.right > document.documentElement.clientWidth + 1;
       }).map((el) => el.innerText.slice(0, 70));
     const termine = document.querySelector('.termine');
-    const primoLink = document.querySelector('.testatina a');
+    const primoLink = document.querySelector('main a');
     const salto = document.querySelector('.salta');
     const contorno = (el, fondo) => contrasto(dipingi(getComputedStyle(el).outlineColor), fondo);
     primoLink.focus();
@@ -235,44 +235,31 @@ async function leggiLink(page, origine) {
 
 async function verificaTema(pagina, origine, tema) {
   await apri(pagina, origine, '/mediflow');
-  const controllo = pagina.locator('[data-cambia-tema]');
-  const inverso = tema === 'light' ? 'dark' : 'light';
-  const premuto = (valore) => String(valore === 'dark');
   const immagine = pagina.locator('.immagine-tema img:visible');
-  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(tema));
+  assert.equal(await immagine.count(), 1);
   assert.match(await immagine.getAttribute('src'), new RegExp(`-${tema}\\.webp$`));
-  await controllo.focus();
-  await pagina.keyboard.press('Enter');
-  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(inverso));
-  assert.match(await immagine.getAttribute('src'), new RegExp(`-${inverso}\\.webp$`));
-  await apri(pagina, origine, '/about');
-  assert.equal(await pagina.locator('html').getAttribute('data-tema'), inverso);
-  assert.equal(await controllo.getAttribute('aria-pressed'), premuto(inverso));
 }
-
 
 async function verificaPercorso(pagina, origine) {
   await apri(pagina, origine, '/');
   for (const [selettore, destinazione] of [
-    ['.testatina a[href="/mediflow"]', '/mediflow'],
-    ['.testatina a[hreflang="en"]', '/en/mediflow'],
-    ['.testatina a[href="/en/blog"]', '/en/blog'],
-    ['.voce-indice', '/en/blog/2026-09-09-who-owns-the-tools-of-healthcare'],
-    ['.lingua-nota a', '/blog/2026-09-09-di-chi-sono-gli-strumenti-della-sanita'],
-    ['.ritorno a', '/blog'],
-    ['.testatina a[href="/about"]', '/about'],
+    ['main a[href="/mediflow"]', '/mediflow'],
+    ['.testa a[hreflang="en"]', '/en/mediflow'],
+    ['.testa a[href="/en#note"]', '/en#note'],
+    ['#note ~ ul a', '/en/blog/2026-09-09-who-owns-the-tools-of-healthcare'],
+    ['.testa a[hreflang="it"]', '/blog/2026-09-09-di-chi-sono-gli-strumenti-della-sanita'],
+    ['.testa a[href="/"]', '/'],
   ]) {
     await pagina.locator(selettore).first().focus();
     await Promise.all([pagina.waitForURL(origine + destinazione), pagina.keyboard.press('Enter')]);
   }
-  const link = pagina.locator('.binario a[href="#lavoro"]');
-  await link.focus();
-  await Promise.all([pagina.waitForURL(origine + '/about#lavoro'), pagina.keyboard.press('Enter')]);
-  await pagina.waitForFunction(() => {
-    const titolo = document.getElementById('lavoro').getBoundingClientRect();
-    const testata = document.querySelector('.testatina').getBoundingClientRect().bottom;
-    return titolo.top >= testata && titolo.bottom < innerHeight;
-  });
+}
+
+async function verificaRinvii(pagina, origine) {
+  for (const [vecchia, nuova] of [['/about', '/'], ['/en/about', '/en'], ['/blog', '/#note'], ['/en/blog', '/en#note']]) {
+    await pagina.goto(origine + vecchia);
+    await pagina.waitForURL(origine + nuova);
+  }
 }
 
 const esito = [];
@@ -282,7 +269,8 @@ const annota = (riga) => {
 };
 
 const dist = resolve(checkout, 'dist');
-const pagine = await elencoPagine(dist);
+const rinvii = ['/about', '/en/about', '/blog', '/en/blog'];
+const pagine = (await elencoPagine(dist)).filter((percorso) => !rinvii.includes(percorso));
 for (const percorso of percorsiCattura) {
   assert.ok(pagine.includes(percorso), `Rotta da catturare sconosciuta: ${percorso}`);
 }
@@ -353,7 +341,8 @@ try {
       }
       await verificaPercorso(pagina, anteprima.url);
       await verificaTema(pagina, anteprima.url, tema);
-      annota(`PASS navigazione e tema ${tema} · percorso da tastiera, immagine corrispondente e preferenza fra pagine · ${misura.width} px`);
+      await verificaRinvii(pagina, anteprima.url);
+      annota(`PASS navigazione e tema ${tema} · percorso da tastiera, immagine corrispondente e vecchi indirizzi · ${misura.width} px`);
       await contesto.close();
     }
   }

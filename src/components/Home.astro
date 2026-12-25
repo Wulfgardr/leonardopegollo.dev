@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import Cagnolina from '~/components/Cagnolina.astro';
 import { testiMediflow } from '~/data/mediflow-testi.mjs';
 
 interface Props {
@@ -15,166 +14,117 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const notaDiEris = posts.find(({ data }) => data.tags.includes('siss'))?.id;
 const mese = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { month: 'long', year: 'numeric' });
-const alt = en
-  ? {
-      minnie: 'Small black and tan dog sitting on a cushion printed with little dogs.',
-      eris: 'Long-haired chihuahua in a purple padded coat, yawning on an armchair.',
-      lizzie: 'White dog with a tan patch looking up from beside the table.',
-    }
-  : {
-      minnie: 'Cagnolina nera e focata seduta su un cuscino a stampa di cagnolini.',
-      eris: 'Chihuahua a pelo lungo in piumino viola che sbadiglia su una poltrona.',
-      lizzie: 'Cagnolina bianca con macchie fulve che guarda in su accanto al tavolo.',
-    };
 ---
-<div class="home">
-  {en ? (
-    <>
-    <h1>Leonardo Pegollo, district doctor in Milan.</h1>{' '}
-    <p class="seguito">I work with patients who have complex needs and help arrange care at home.</p>
-    <p>I’m also a technology enthusiast, and I develop medical record software.</p>
-    </>
-  ) : (
-    <>
-    <h1>Leonardo Pegollo, medico di distretto a Milano.</h1>{' '}
-    <p class="seguito">Mi occupo di pazienti complessi e di cure a domicilio.</p>
-    <p>Sono anche un appassionato di tecnologia e sviluppo una cartella clinica.</p>
-    </>
-  )}
+<h1>Leonardo Pegollo</h1>
+{en ? (
+  <>
+  <p>District doctor in Milan. <a href="mailto:hello@leonardopegollo.dev">hello@leonardopegollo.dev</a>, <a href="https://github.com/Wulfgardr">GitHub</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="/en/rss.xml">RSS</a>. <a href="/" hreflang="it" lang="it">In italiano</a>.</p>
 
-  <Cagnolina nome="Minnie" alt={alt.minnie} width={640} height={854} loading="eager" />
+  <p>I work with patients who have complex needs and help arrange care at home. For many of them, writing a prescription is just the start. Think of what it takes to arrange for someone to continue treatment at home after they leave hospital.</p>
+  </>
+) : (
+  <>
+  <p>Medico di distretto a Milano. <a href="mailto:hello@leonardopegollo.dev">hello@leonardopegollo.dev</a>, <a href="https://github.com/Wulfgardr">GitHub</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="/rss.xml">RSS</a>. <a href="/en" hreflang="en" lang="en">In English</a>.</p>
 
-  {en ? (
-    <p>It’s called <a href="/en/mediflow">MediFlow</a>. It’s free, open source and <span class="termine">local-first</span>. The records stay on your computer. AI is optional. {testiMediflow.en.stato}</p>
-  ) : (
-    <p>La mia cartella si chiama <a href="/mediflow">MediFlow</a>. È gratuita, a codice aperto e <span class="termine">local-first</span>. L’archivio rimane sul computer e si può lavorare anche senza AI. {testiMediflow.it.stato}</p>
-  )}
+  <p>Mi occupo di pazienti complessi e di cure a domicilio. Per molti di loro la prescrizione è l’inizio del lavoro. Penso, ad esempio, a tutto quello che occorre fare perché, una volta dimessi dall’ospedale, possano proseguire le cure a casa.</p>
+  </>
+)}
 
-  <section aria-labelledby="note">
-    <h2 id="note">{en ? 'Notes.' : 'Note.'}</h2>{' '}
-    <p class="seguito">{en ? 'I write about public health and the software we use at work.' : 'Ogni tanto scrivo di sanità pubblica e dei programmi che usiamo al lavoro.'}</p>
+<figure class="minnie">
+  <img src="/images/home/minnie.webp" width="640" height="854" decoding="async" alt={en ? 'Small black and tan dog sitting on a cushion printed with little dogs.' : 'Cagnolina nera e focata seduta su un cuscino a stampa di cagnolini.'} />
+  <figcaption>Minnie</figcaption>
+</figure>
 
-    <ul role="list">
-      {posts.map(({ id, data }) => (
-        <li>
-          {id === notaDiEris && <Cagnolina nome="Eris" alt={alt.eris} width={1000} height={750} />}
-          <div class="nota">
-            <a href={`${prefix}/blog/${id}`}>
-              {data.chiosa && <span class="chiosa">{data.chiosa}</span>}
-              <span class="titolo">{data.title}</span>
-            </a>
-            <time datetime={data.pubDate.toISOString().slice(0, 10)}>{mese.format(data.pubDate)}</time>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
+{en ? (
+  <>
+  <p>I’m also a technology enthusiast, and I develop <a href="/en/mediflow">MediFlow</a>, medical record software. It’s free, open source and <span class="termine">local-first</span>. The records stay on your computer. AI is optional. {testiMediflow.en.stato} There’s a <a href="https://getmediflow.dev/en">project website</a> and <a href="https://github.com/Wulfgardr/mediflow">the code</a>. I design, direct and review: Codex and Claude Code write most of the code on my instructions.</p>
 
-  <div class="coda">
-    <Cagnolina nome="Lizzie" alt={alt.lizzie} width={640} height={854} />
-    {en ? (
-      <p>You can reach me by <a href="mailto:hello@leonardopegollo.dev">email</a>, on <a href="https://x.com/leonardopegollo">X</a> or on <a href="https://github.com/Wulfgardr">GitHub</a>.</p>
-      <p>No tracking cookies, analytics or newsletter. The <a href="/en/rss.xml">RSS feed</a> still works perfectly well in 2026.</p>
-    ) : (
-      <p>Puoi scrivermi per <a href="mailto:hello@leonardopegollo.dev">email</a>, su <a href="https://x.com/leonardopegollo">X</a> o su <a href="https://github.com/Wulfgardr">GitHub</a>.</p>
-      <p>Niente cookie di tracciamento, analytics o newsletter. Il <a href="/rss.xml">feed RSS</a> funziona ancora benissimo nel 2026.</p>
-    )}
-  </div>
-</div>
+  <p>I enjoy taking a problem I run into in the clinic and trying to solve it with a small application. Things get interesting when I have to use it myself.</p>
+  </>
+) : (
+  <>
+  <p>Sono anche un appassionato di tecnologia e sviluppo <a href="/mediflow">MediFlow</a>, una cartella clinica. È gratuita, a codice aperto e <span class="termine">local-first</span>. L’archivio rimane sul computer e si può lavorare anche senza AI. {testiMediflow.it.stato} Ci sono il <a href="https://getmediflow.dev">sito del progetto</a> e <a href="https://github.com/Wulfgardr/mediflow">il codice</a>. Progetto, dirigo e rivedo: gran parte del codice la scrivono Codex e Claude Code su mie istruzioni.</p>
+
+  <p>Mi diverte prendere un problema che ho in ambulatorio e provare a risolverlo con un piccolo applicativo. La parte interessante viene quando devo usarlo io.</p>
+  </>
+)}
+
+<h2 id="note">{en ? 'Notes' : 'Note'}</h2>
+<p>{en ? 'I write about public health and the software we use at work.' : 'Ogni tanto scrivo di sanità pubblica e dei programmi che usiamo al lavoro.'}</p>
+<ul>
+  {posts.map(({ id, data }) => (
+    <li>
+      <a href={`${prefix}/blog/${id}`}>{data.title}</a>, <time datetime={data.pubDate.toISOString().slice(0, 10)}>{mese.format(data.pubDate)}</time>.{' '}
+      {data.chiosa}
+      {id === notaDiEris && (
+        <figure class="eris">
+          <img src="/images/home/eris.webp" width="1000" height="750" loading="lazy" decoding="async" alt={en ? 'Long-haired chihuahua in a purple padded coat, yawning on an armchair.' : 'Chihuahua a pelo lungo in piumino viola che sbadiglia su una poltrona.'} />
+          <figcaption>Eris</figcaption>
+        </figure>
+      )}
+    </li>
+  ))}
+</ul>
+
+<h2 id="altro">{en ? 'Everything else' : 'Tutto il resto'}</h2>
+<figure class="lizzie">
+  <img src="/images/home/lizzie.webp" width="640" height="854" loading="lazy" decoding="async" alt={en ? 'White dog with a tan patch looking up from beside the table.' : 'Cagnolina bianca con macchie fulve che guarda in su accanto al tavolo.'} />
+  <figcaption>Lizzie</figcaption>
+</figure>
+{en ? (
+  <>
+  <p>One habit I picked up on my postgraduate programme in health and social care management is to ask who bears the cost when a service breaks down and what we could change.</p>
+
+  <p>I use SQL, Python and R for data analysis, and TypeScript and Astro for the web.</p>
+
+  <p>I’m interested in working with people who use AI in healthcare and the public sector. I’d like to know what problem we’re trying to solve, where the data come from and how we’ll check the result.</p>
+
+  <p>To write to me, in decreasing order of formality: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Two lines work as well as twenty. Work permitting, I reply within a few days.</p>
+
+  <p>No tracking cookies, analytics or newsletter. The <a href="/en/rss.xml">RSS feed</a> still works perfectly well in 2026.</p>
+  </>
+) : (
+  <>
+  <p>Del master in gestione delle aziende sociosanitarie mi è rimasta l’abitudine di chiedermi, quando un servizio si inceppa, chi ne paghi le conseguenze e cosa si possa cambiare.</p>
+
+  <p>Uso SQL, Python e R per analizzare i dati, TypeScript e Astro per il web.</p>
+
+  <p>Mi interessa lavorare con chi usa l’AI in sanità e nella pubblica amministrazione. Vorrei capire quale problema vogliamo risolvere, da dove vengono i dati e come verificheremo il risultato.</p>
+
+  <p>Per scrivermi, in ordine di formalità decrescente: <a href="mailto:hello@leonardopegollo.dev">email</a>, <a href="https://x.com/leonardopegollo">X</a>, <a href="https://github.com/Wulfgardr">GitHub</a>. Due righe vanno bene quanto venti. Lavoro permettendo, rispondo nel giro di qualche giorno.</p>
+
+  <p>Niente cookie di tracciamento, analytics o newsletter. Il <a href="/rss.xml">feed RSS</a> funziona ancora benissimo nel 2026.</p>
+  </>
+)}
 
 <style>
-  .home {
-    --bordo: clamp(1.25rem, 4vw, 3rem);
-    max-inline-size: 62rem;
-    padding: clamp(2rem, 5vw, 4rem) var(--bordo) clamp(3rem, 6vw, 5rem);
-    font: 1.375rem/1.5 var(--voce-testo);
-    text-wrap: pretty;
+  .minnie {
+    float: right;
+    inline-size: 11rem;
+    margin: .4rem 0 1rem 2rem;
   }
 
-  p {
-    margin-block-end: 1.25rem;
+  .eris {
+    inline-size: min(100%, 30rem);
+    margin-block: .75rem 1.5rem;
   }
 
-  h1, h2 {
-    display: inline;
-    color: var(--inchiostro);
-    font: 650 1em/1.5 var(--voce-testo);
-    letter-spacing: 0;
-  }
-
-  .seguito {
-    display: inline;
-  }
-
-  .seguito + p {
-    margin-block-start: 1.25rem;
-  }
-
-  section {
-    margin-block-start: 3rem;
-  }
-
-  ul {
-    margin-block-start: 2rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    margin-block-end: 1.9rem;
-  }
-
-  .nota {
-    display: flow-root;
-  }
-
-  li a {
-    text-decoration: none;
-  }
-
-  .chiosa {
-    display: block;
-    color: var(--inchiostro);
-    font-size: 2.125rem;
-    line-height: 1.14;
-    letter-spacing: -.02em;
-    text-wrap: balance;
-  }
-
-  .titolo {
-    font-size: 1.1875rem;
-    text-decoration: underline;
-    text-decoration-thickness: .075em;
-    text-underline-offset: .2em;
-  }
-
-  li a:hover .chiosa {
-    color: var(--accento);
-  }
-
-  time {
-    margin-inline-start: .4rem;
-    color: var(--inchiostro-2);
-    font: .875rem/1.4 var(--voce-utilita);
-    white-space: nowrap;
-  }
-
-  .coda {
-    display: flow-root;
-    margin-block-start: 3.5rem;
+  .lizzie {
+    float: right;
+    inline-size: 16rem;
+    margin: -2rem 0 1rem 2rem;
   }
 
   @media (max-width: 41rem) {
-    .home {
-      font-size: 1.1875rem;
+    .minnie {
+      inline-size: 38%;
+      margin-inline-start: 1rem;
     }
 
-    .chiosa {
-      font-size: 1.625rem;
-    }
-
-    .titolo {
-      font-size: 1.0625rem;
+    .lizzie {
+      float: none;
+      inline-size: 70%;
+      margin: 0 0 1rem;
     }
   }
 </style>

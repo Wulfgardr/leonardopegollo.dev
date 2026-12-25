@@ -1,6 +1,6 @@
 ---
 title: "Sike-o-fancy, ovvero l’AI che dà ragione a chi fa sanità pubblica"
-description: "Un indicatore discutibile può fare un’ottima figura in una slide. Qualche preoccupazione, verosimilmente erronea, sulla facilità con cui oggi riusciamo a prepararla."
+description: "Un indicatore discutibile può fare un’ottima figura in una slide, e oggi la slide si prepara in mezz’ora. Riflessioni verosimilmente erronee."
 chiosa: "E se i dati mancanti fossero proprio quello che dovevamo studiare?"
 pubDate: 2026-06-29
 tags: ["sanità pubblica", "ai", "metodologia"]
@@ -25,7 +25,7 @@ Una disciplina tendenzialmente austera, che deve qualcosa anche a certe fontanel
 
 Quando frequento eventi in cui si parla, si ciancia e si performa sanità pubblica, spesso le cose più interessanti le sento da chi si occupa di prevenzione oncologica, di infettivologia, di malattie non trasmissibili o di salute mentale. Meno da chi sorvola il tutto con un ottimo lessico di sistema.
 
-Prendiamo un indicatore costruito male. In mezz’ora posso avere una tabella, una bibliografia in ordine ed una slide che spiega benissimo l’andamento del servizio. Posso persino farmi scrivere un protocollo dopo aver visto i risultati. Perché la cosa mi preoccupi non occorre che il modello si inventi un solo riferimento.
+Prendiamo un indicatore costruito male. In mezz’ora posso avere una tabella, una bibliografia in ordine ed una slide che spiega benissimo l’andamento del servizio. Posso persino farmi scrivere un protocollo dopo aver visto i risultati. La cosa mi preoccupa anche quando il modello non si è inventato nemmeno un riferimento.
 
 Magari i dati mancanti sono il fenomeno che avremmo dovuto studiare. Magari abbiamo definito l’esito a posteriori, sbagliato popolazione o raccontato con eccessiva disinvoltura un nesso causale. Il guaio è che su quella rappresentazione del servizio si possono spostare attenzione e risorse, e su un modello di rischio poco verificato si possono prendere decisioni.
 

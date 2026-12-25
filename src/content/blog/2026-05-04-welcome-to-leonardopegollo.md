@@ -1,6 +1,6 @@
 ---
 title: "Why I’m starting leonardopegollo.dev"
-description: "Things I find myself working out every week in public health, and a few more I’m trying to figure out as I develop MediFlow."
+description: "The queries and indicators I piece together every week in public health, and the choices behind MediFlow."
 chiosa: "Every week I find myself piecing together a query or an indicator. I might as well write it down."
 pubDate: 2026-05-04
 tags: ["meta", "announcement"]
@@ -21,7 +21,7 @@ I’ll occasionally write about something I’ve read or a tool I use, and indul
 
 ## What will not be here
 
-There are no tracking cookies, analytics or third-party resources on this site. I’ll spare you the newsletter that lands in your spam folder after you’ve signed up twice. The [RSS feed](/en/rss.xml) still works perfectly well in 2026.
+There are no tracking cookies, analytics or third-party resources on this site. I’ll also spare you the newsletter with a double opt-in that ends up in spam. The [RSS feed](/en/rss.xml) still works perfectly well in 2026.
 
 ## A note on style
 

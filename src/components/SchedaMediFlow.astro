@@ -26,40 +26,25 @@ const dataCattura = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { dateStyle:
   {description}
   alternates={[{ lang: en ? 'it' : 'en', path: en ? '/mediflow' : '/en/mediflow' }, { lang: 'x-default', path: '/mediflow' }]}
   switchPath={en ? '/mediflow' : '/en/mediflow'}
-  mainClass="scheda-progetto"
 >
-  <section class="fascia frontespizio" aria-labelledby="titolo-mediflow">
-    <div class="gabbia">
-      <h1 id="titolo-mediflow">MediFlow</h1>
-      <div class="apertura-testo">
-        <div class="prosa">
-          <p>{mediflow.presentazione}</p>
-          <div class="azioni">
-            <a class="primario" href={en ? 'https://getmediflow.dev/en' : 'https://getmediflow.dev'}>{en ? 'Project website' : 'Sito del progetto'} <span aria-hidden="true">↗</span></a>
-            <a class="rimando" href="https://github.com/Wulfgardr/mediflow">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="stato prosa">
-          <p>{mediflow.stato}{mediflow.nota && <> <a href={mediflow.nota.url}>{mediflow.nota.testo}</a></>}</p>
-          {!mediflow.nota && <p><a href={novita}>{en ? 'Release notes' : 'Note di rilascio'}</a></p>}
-        </div>
-      </div>
-      <figure class="schermata">
-        <a href={source}>
-          <ImmagineTema
-            base="/images/mediflow-091/scheda"
-            format="webp"
-            width={2000}
-            height={1250}
-            loading="lazy"
-            alt={en ? `Patient record with fictional data in MediFlow ${version} (development build).` : `Scheda paziente con dati inventati in MediFlow ${version} (versione di sviluppo).`}
-          />
-        </a>
-        <figcaption>
-          {en ? `MediFlow ${version} in development, with fictional data.` : `MediFlow ${version} in sviluppo, con dati inventati.`}
-          {' '}<time datetime={catture.capturedOn}>{dataCattura}</time> · <a href={source}><code>{revisione}</code></a>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+  <h1>MediFlow</h1>
+  <p>{mediflow.presentazione}</p>
+  <p>{mediflow.stato} {mediflow.nota ? <a href={mediflow.nota.url}>{mediflow.nota.testo}</a> : <a href={novita}>{en ? 'Release notes' : 'Note di rilascio'}</a>}</p>
+  <p><a href={en ? 'https://getmediflow.dev/en' : 'https://getmediflow.dev'}>{en ? 'Project website' : 'Sito del progetto'}</a>, <a href="https://github.com/Wulfgardr/mediflow">GitHub</a></p>
+  <figure class="schermata">
+    <a href={source}>
+      <ImmagineTema
+        base="/images/mediflow-091/scheda"
+        format="webp"
+        width={2000}
+        height={1250}
+        loading="lazy"
+        alt={en ? `Patient record with fictional data in MediFlow ${version} (development build).` : `Scheda paziente con dati inventati in MediFlow ${version} (versione di sviluppo).`}
+      />
+    </a>
+    <figcaption>
+      {en ? `MediFlow ${version} in development, with fictional data.` : `MediFlow ${version} in sviluppo, con dati inventati.`}
+      {' '}<time datetime={catture.capturedOn}>{dataCattura}</time> · <a href={source}><code>{revisione}</code></a>
+    </figcaption>
+  </figure>
 </BaseLayout>

@@ -171,7 +171,7 @@ Sono andato a cercare il punto in cui la ricetta viene registrata. Nel log si di
 
 Nel vecchio portale avevamo già distinto "crea ricetta" e "registra ricette". In PRREG, prima della registrazione, riconosco ricerca, selezione, mapping, controllo e partizionamento. Seguono la registrazione, l’esito e la stampa. Nel gestionale lo rappresenterei con una macchina a stati.
 
-Con un campo del genere perderei quasi tutto.
+Con un campo così non saprei a che punto sia la ricetta.
 
 ```text
 prescrizione = fatta / non fatta

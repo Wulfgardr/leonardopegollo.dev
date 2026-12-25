@@ -1,7 +1,5 @@
 ---
 import '~/styles/global.css';
-import Nav from '~/components/Nav.astro';
-import Footer from '~/components/Footer.astro';
 
 interface Props {
   title: string;
@@ -12,13 +10,11 @@ interface Props {
   canonicalPath?: string;
   switchPath?: string;
   description?: string;
-  mainClass?: string;
 }
 
 const {
   title,
   description = 'Leonardo Pegollo, medico di distretto a Milano. Mi occupo di cure a domicilio e sviluppo MediFlow, una cartella clinica a codice aperto.',
-  mainClass,
   lang = "it",
   noindex = false,
   alternate,
@@ -37,7 +33,10 @@ const hreflangLinks = [
   ...(alternate ? [alternate] : []),
 ].map((item) => ({ ...item, path: normalizePath(item.path) }))
   .filter((item, index, all) => all.findIndex((candidate) => candidate.lang === item.lang) === index);
+const homePath = lang === 'en' ? '/en' : '/';
+const otherLang = lang === 'en' ? 'it' : 'en';
 const languageSwitchPath = switchPath ?? (lang === 'en' ? '/' : '/en');
+const home = currentPath === homePath;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -47,7 +46,6 @@ const languageSwitchPath = switchPath ?? (lang === 'en' ? '/' : '/en');
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta name="color-scheme" content="light dark" />
-  <script is:inline src="/scripts/tema.js"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -62,13 +60,11 @@ const languageSwitchPath = switchPath ?? (lang === 'en' ? '/' : '/en');
 </head>
 <body>
   <a href="#main" class="salta">{lang === 'en' ? 'Skip to content' : 'Salta al contenuto'}</a>
-  <div class="foglio">
-    <Nav lang={lang} switchPath={languageSwitchPath} />
-
-    <main id="main" class={mainClass} tabindex="-1">
-      <slot />
-    </main>
-    <Footer lang={lang} />
-  </div>
+  <main id="main" tabindex="-1">
+    {!home && (
+      <p class="testa"><a href={homePath}>Leonardo Pegollo</a>, <a href={`${homePath}#note`}>{lang === 'en' ? 'notes' : 'note'}</a>, <a href={languageSwitchPath} hreflang={otherLang} lang={otherLang}>{lang === 'en' ? 'in italiano' : 'in English'}</a></p>
+    )}
+    <slot />
+  </main>
 </body>
 </html>

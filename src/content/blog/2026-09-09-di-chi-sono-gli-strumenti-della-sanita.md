@@ -13,7 +13,7 @@ A forza di prescrivere nello stesso modo, faccio fatica a distinguere i passaggi
 
 È uno dei motivi per cui mi diverte sviluppare MediFlow. Se il master di management mi ha insegnato qualcosa, è a mettere il naso nelle operations. Provare a rifare uno strumento che uso tutti i giorni è un modo abbastanza istruttivo di farlo.
 
-Ora che cerco di finire la 0.8.6, ad esempio, mi ritrovo a ragionare su cosa comporti mettere in esercizio una cartella nella quale passano i dati sanitari di una persona. Chi li controlla? Chi risponde di come vengono trattati? Secondo me della scalabilità di un prodotto in sanità fa parte anche la capacità di rispondere a queste domande man mano che aumenta il numero di persone che lo usano.
+Ora che cerco di finire la 0.8.6, ad esempio, mi ritrovo a ragionare su cosa comporti mettere in esercizio una cartella nella quale passano i dati sanitari di una persona. Chi li controlla? Chi risponde di come vengono trattati? Secondo me un prodotto in sanità è scalabile anche se sa rispondere a queste domande man mano che aumentano le persone che lo usano.
 
 ## Un progetto amatoriale, una domanda pubblica
 
@@ -33,7 +33,7 @@ Penso ad un’unità di strada, ad un’attività della Croce Rossa o ad un inte
 
 Mi chiedo anche quanto spazio diamo, in una scuola di specialità in sanità pubblica, allo studio di ciò che permette materialmente di erogare un servizio. Mi sembra difficile ragionare di organizzazione sanitaria rimanendo sempre sui massimi sistemi.
 
-Possiamo avere pareti, personale ed attività pubbliche. Mi piacerebbe che ci ponessimo il problema della proprietà anche per l’infrastruttura tecnologica, magari regionale o finanche nazionale. Poterne esaminare il codice sarebbe già una delle condizioni per farla davvero di tutti. Da sola, ovviamente, non ne determina la proprietà.
+Possiamo avere pareti, personale ed attività pubbliche. Mi piacerebbe che ci ponessimo il problema della proprietà anche per l’infrastruttura tecnologica, magari regionale o finanche nazionale. Poterne esaminare il codice sarebbe una delle condizioni per farla davvero di tutti, anche se da sola non basta a renderla pubblica.
 
 ## Quando il feedback incontra un limite
 
@@ -49,7 +49,7 @@ Fra l’altro, alcune delle cose che mi appassionano di più il paziente probabi
 
 I boati delle innovazioni tecnologiche arrivano spesso un po’ attutiti nella sanità e nella pubblica amministrazione. Ci danno il tempo di digerire qualche novità, a volte anche di perderne parte dei benefici. Dei sistemi intelligenti mi interessa fra l’altro la possibilità che diano più voce a chi lavora nei servizi, personale sanitario ed amministrativo, e naturalmente ai pazienti.
 
-Sul controllo e lo scambio dei dati sanitari abbiamo già un riferimento europeo, lo [European Health Data Space](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en), che si applicherà progressivamente. Non prevede di rendere open source tutta la sanità e da quanto ho scritto non discende alcuna conformità di MediFlow.
+Sul controllo e lo scambio dei dati sanitari abbiamo già un riferimento europeo, lo [European Health Data Space](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en), che si applicherà progressivamente. Non prevede di rendere open source tutta la sanità, e non sto dicendo che MediFlow sia conforme.
 
 Trovo bella l’idea che fra i disegni di un organismo di queste dimensioni e quello che può fare un singolo ci sia un po’ meno distanza. Posso far vedere come ho immaginato una cartella e qualcuno può spiegarmi, cartella alla mano, perché non funzionerebbe.
 

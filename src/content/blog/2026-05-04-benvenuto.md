@@ -1,6 +1,6 @@
 ---
 title: "Perché apro leonardopegollo.dev"
-description: "Le cose che mi capita di ricostruire ogni settimana in sanità pubblica e quelle che sto cercando di capire sviluppando MediFlow."
+description: "Le query e gli indicatori che ricostruisco ogni settimana in sanità pubblica, e le scelte dietro MediFlow."
 chiosa: "Ogni settimana mi ritrovo a ricostruire una query o un indicatore. Tanto vale prenderne nota."
 pubDate: 2026-05-04
 tags: ["meta", "annuncio"]
@@ -15,7 +15,7 @@ Questo blog doveva esistere già da un pezzo. L’ho rimandato abbastanza, è or
 
 Ogni settimana mi capita di dover ricostruire come si calcola un indicatore, con quale query estrarre i dati o in base a quali criteri valutare l’appropriatezza di una prescrizione. Raramente trovo una spiegazione che sia insieme chiara e breve. Vorrei provare a scriverla io, anche a proposito di audit e di qualità dei dati.
 
-Poi c’è [MediFlow](https://getmediflow.dev). Mi interessa raccontare soprattutto le scelte di architettura sulle quali un’altra persona, magari avendo ottime ragioni, avrebbe fatto diversamente.
+Poi c’è [MediFlow](https://getmediflow.dev). Mi interessa raccontare le scelte di architettura, soprattutto quelle che un’altra persona, con ottime ragioni, avrebbe fatto diversamente.
 
 Ogni tanto scriverò di quello che leggo e degli strumenti che uso, con qualche divagazione tecnica. Senza una cadenza fissa.
 

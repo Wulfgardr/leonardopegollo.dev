@@ -13,7 +13,7 @@ I’ve been writing prescriptions the same way for so long that I find it hard t
 
 That’s one reason I enjoy developing MediFlow. If I learnt anything on my management course, it was to poke my nose into operations. Trying to rebuild a tool I use every day turns out to be quite an education.
 
-As I try to finish 0.8.6, for instance, I keep coming back to what it would mean to put a system that handles someone’s medical records into service. Who controls the data? Who answers for what happens to them? To my mind, part of what it means for healthcare software to scale is being able to keep answering those questions as more people use it.
+As I try to finish 0.8.6, for instance, I keep coming back to what it would mean to put a system that handles someone’s medical records into service. Who controls the data? Who answers for what happens to them? To my mind, healthcare software only scales if it can keep answering those questions as more people use it.
 
 ## An amateur project, a public question
 
@@ -33,7 +33,7 @@ Think of a street outreach team, a Red Cross operation or a visit out in the com
 
 I also wonder how much time we spend in specialist public health training studying what it takes to deliver a service day to day. It seems difficult to me to understand how healthcare is organised if we spend all our time talking in generalities.
 
-Public ownership can extend beyond premises, staffing and services to the technology they depend on. I’d like to see us consider public infrastructure at regional or even national level. Being able to inspect the code could be one condition for making it everyone’s. It tells us little about ownership on its own.
+Public ownership can extend beyond premises, staffing and services to the technology they depend on. I’d like to see us consider public infrastructure at regional or even national level. Being able to inspect the code could be one condition for making it everyone’s. On its own, it isn’t enough to make it public.
 
 ## When feedback meets a limit
 
