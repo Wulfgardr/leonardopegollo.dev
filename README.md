@@ -71,10 +71,9 @@ Le rotte pubbliche corrispondono ai file in `src/pages/`:
 
 | URL | File | Cosa è |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home personale |
-| `/about` | `src/pages/about.astro` | Chi sono |
+| `/`, `/en` | `src/components/Home.astro` | Pagina unica con presentazione, MediFlow, note e contatti |
 | `/mediflow`, `/en/mediflow` | `src/components/SchedaMediFlow.astro` | Scheda del progetto in italiano e inglese |
-| `/blog` | `src/pages/blog/index.astro` | Lista dei post |
+| `/about`, `/blog` | `astro.config.mjs` | Rinvii alla home, anche in inglese |
 | `/blog/<slug>` | `src/pages/blog/[...slug].astro` | Singolo post (generato dai markdown in `src/content/blog/`) |
 | `/rss.xml` | `src/pages/rss.xml.js` | Feed RSS del blog |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Sitemap (generata a mano) |
