@@ -1,0 +1,16 @@
+---
+interface Props {
+  base: string;
+  format: 'svg' | 'webp';
+  width: number;
+  height: number;
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { base, format, width, height, alt = '', loading = 'eager' } = Astro.props;
+---
+<div class="immagine-tema">
+  <img class="immagine-chiara" src={`${base}-light.${format}`} {width} {height} {alt} {loading} decoding="async" />
+  <img class="immagine-scura" src={`${base}-dark.${format}`} {width} {height} {alt} {loading} decoding="async" />
+</div>

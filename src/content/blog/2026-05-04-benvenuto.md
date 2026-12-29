@@ -1,6 +1,7 @@
 ---
-title: "Benvenuto su leonardopegollo.dev"
-description: "Cos'è questo posto, cosa ci troverai, perché esiste."
+title: "Perché apro leonardopegollo.dev"
+description: "Le query e gli indicatori che ricostruisco ogni settimana in sanità pubblica, e le scelte dietro MediFlow."
+chiosa: "Ogni settimana mi ritrovo a ricostruire una query o un indicatore. Tanto vale prenderne nota."
 pubDate: 2026-05-04
 tags: ["meta", "annuncio"]
 draft: false
@@ -8,37 +9,22 @@ lang: it
 translation: "2026-05-04-welcome-to-leonardopegollo"
 ---
 
-Questo è il primo post di un blog che doveva esistere già da un pezzo.
-Rimando da troppo tempo, ed è ora di togliere il cerotto.
+Questo blog doveva esistere già da un pezzo. L’ho rimandato abbastanza, è ora di togliere il cerotto.
 
 ## Cosa ci sarà qui
 
-Tre cose, in ordine di probabilità.
+Ogni settimana mi capita di dover ricostruire come si calcola un indicatore, con quale query estrarre i dati o in base a quali criteri valutare l’appropriatezza di una prescrizione. Raramente trovo una spiegazione che sia insieme chiara e breve. Vorrei provare a scriverla io, anche a proposito di audit e di qualità dei dati.
 
-**Note operative dal lavoro in sanità pubblica.** Indicatori, query, criteri di
-appropriatezza prescrittiva, qualità del dato, audit. Roba che mi capita di
-costruire o ricostruire ogni settimana e di cui non trovo quasi mai una buona
-spiegazione asciutta da nessun'altra parte.
+Poi c’è [MediFlow](https://getmediflow.dev). Mi interessa raccontare le scelte di architettura, soprattutto quelle che un’altra persona, con ottime ragioni, avrebbe fatto diversamente.
 
-**Riflessioni di prodotto su [MediFlow](https://getmediflow.dev).** Decisioni architetturali,
-trade-off, perché ho scelto una cosa al posto di un'altra. Niente marketing.
-La cosa più utile che possa fare con un blog è raccontare con onestà perché
-una scelta ha senso, anche quando qualcuno legittimamente sceglierebbe altro.
-
-**Pezzi più sparsi.** Letture, strumenti che uso, qualche divagazione tecnica.
-Niente di obbligato, niente cadenza fissa.
+Ogni tanto scriverò di quello che leggo e degli strumenti che uso, con qualche divagazione tecnica. Senza una cadenza fissa.
 
 ## Cosa non ci sarà
 
-Niente cookie di tracciamento, niente analytics, niente risorse caricate
-da terze parti, niente newsletter con doppio opt-in che poi finisce nello spam. Se vuoi seguire,
-c'è il [feed RSS](/rss.xml). Funziona ancora benissimo nel 2026.
+Il sito non usa cookie di tracciamento, analytics o risorse di terze parti. Vi risparmio anche la newsletter con doppio opt-in che poi finisce nello spam. Il [feed RSS](/rss.xml) funziona ancora benissimo nel 2026.
 
 ## Una nota sullo stile
 
-Provo a tenere ogni post sotto le mille parole. Quando devo essere più lungo,
-divido in più parti. Niente formattazione barocca, niente bullet point a
-elenco della spesa, niente emoji a inizio paragrafo. Italiano asciutto,
-qualche tecnicismo dove serve, sempre spiegato la prima volta.
+Mi piacerebbe stare sotto le mille parole e, se proprio non ci sto, dividere il post in più parti. Proverò a spiegare i tecnicismi la prima volta che li uso e a fare a meno della formattazione barocca, degli elenchi della spesa e delle emoji a inizio paragrafo.
 
 Buona lettura.

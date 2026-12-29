@@ -1,12 +1,12 @@
 > **MediFlow:** la presentazione del prodotto è su
 > [Get MediFlow](https://getmediflow.dev).
-> La rotta storica `/mediflow` rimanda a questo sito, ospitato su ChatGPT Sites.
+> La scheda su `/mediflow` presenta il progetto e rimanda al sito dedicato.
 > Le istruzioni Cloudflare sotto restano disponibili per il sito personale;
 > non descrivono l’hosting di Get MediFlow.
 
 # leonardopegollo.dev
 
-Sito personale. Home, redirect pubblico verso Get MediFlow e blog. Statico, costruito con Astro, pubblicato sul Worker Cloudflare `leonardopegollo-dev` con Static Assets.
+Sito personale. Home, biografia, scheda MediFlow e blog. Statico, costruito con Astro, pubblicato sul Worker Cloudflare `leonardopegollo-dev` con Static Assets.
 
 Pubblicazione corrente, verificata il 19 settembre 2026: `npm run build`, poi
 `npx wrangler deploy --config wrangler.jsonc --keep-vars`. Il Worker usa `dist/`;
@@ -71,10 +71,9 @@ Le rotte pubbliche corrispondono ai file in `src/pages/`:
 
 | URL | File | Cosa è |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home personale |
-| `/about` | `src/pages/about.astro` | Chi sono |
-| `/mediflow` | `src/pages/mediflow/index.astro` | Redirect permanente alla presentazione su Get MediFlow |
-| `/blog` | `src/pages/blog/index.astro` | Lista dei post |
+| `/`, `/en` | `src/components/Home.astro` | Pagina unica con presentazione, MediFlow, note e contatti |
+| `/mediflow`, `/en/mediflow` | `src/components/SchedaMediFlow.astro` | Scheda del progetto in italiano e inglese |
+| `/about`, `/blog` | `astro.config.mjs` | Rinvii alla home, anche in inglese |
 | `/blog/<slug>` | `src/pages/blog/[...slug].astro` | Singolo post (generato dai markdown in `src/content/blog/`) |
 | `/rss.xml` | `src/pages/rss.xml.js` | Feed RSS del blog |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Sitemap (generata a mano) |
@@ -200,7 +199,7 @@ Salva. Parte il primo deploy. In 1-2 minuti hai un URL `https://leonardopegollo-
 Apri l'URL `*.pages.dev`. Controlla:
 
 - la home si vede e ha lo stile liquid glass corretto
-- `/mediflow` mostra la scheda pubblica di MediFlow
+- `/mediflow` ed `/en/mediflow` presentano il progetto e rimandano a Get MediFlow
 - `/blog` mostra il post di benvenuto
 - `/rss.xml` apre il feed RSS
 
@@ -298,7 +297,7 @@ Per tenere un post in bozza senza pubblicarlo: `draft: true`. Verrà ignorato da
 
 ## 8. Modificare la scheda MediFlow o la home
 
-La scheda pubblica di MediFlow è in un solo file: `src/pages/mediflow/index.astro`.
+La scheda bilingue è in `src/components/SchedaMediFlow.astro`. Lo stato del rilascio proviene da `src/data/mediflow-stato.mjs`. Versione, revisione e date delle catture si leggono nel file `public/images/mediflow-091/provenance.json`. Le pagine rimandano al sito [Get MediFlow](https://getmediflow.dev).
 
 La home è in `src/pages/index.astro`.
 
