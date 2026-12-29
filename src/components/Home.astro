@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { testiMediflow } from '~/data/mediflow-testi.mjs';
 
 interface Props {
   lang: 'it' | 'en';
@@ -37,13 +36,13 @@ const mese = new Intl.DateTimeFormat(en ? 'en-GB' : 'it-IT', { month: 'long', ye
 
 {en ? (
   <>
-  <p>I’m also a technology enthusiast, and I develop <a href="/en/mediflow">MediFlow</a>, medical record software. It’s free, open source and <span class="termine">local-first</span>. The records stay on your computer. AI is optional. {testiMediflow.en.stato} There’s a <a href="https://getmediflow.dev/en">project website</a> and <a href="https://github.com/Wulfgardr/mediflow">the code</a>. I design, direct and review: Codex and Claude Code write most of the code on my instructions.</p>
+  <p>I’m also a technology enthusiast, and I develop <a href="/en/mediflow">MediFlow</a>, medical record software. It’s free, open source and <span class="termine">local-first</span>. The records stay on your computer. AI is optional.</p>
 
   <p>I enjoy taking a problem I run into in the clinic and trying to solve it with a small application. Things get interesting when I have to use it myself.</p>
   </>
 ) : (
   <>
-  <p>Sono anche un appassionato di tecnologia e sviluppo <a href="/mediflow">MediFlow</a>, una cartella clinica. È gratuita, a codice aperto e <span class="termine">local-first</span>. L’archivio rimane sul computer e si può lavorare anche senza AI. {testiMediflow.it.stato} Ci sono il <a href="https://getmediflow.dev">sito del progetto</a> e <a href="https://github.com/Wulfgardr/mediflow">il codice</a>. Progetto, dirigo e rivedo: gran parte del codice la scrivono Codex e Claude Code su mie istruzioni.</p>
+  <p>Sono anche un appassionato di tecnologia e sviluppo <a href="/mediflow">MediFlow</a>, una cartella clinica. È gratuita, a codice aperto e <span class="termine">local-first</span>. L’archivio rimane sul computer e si può lavorare anche senza AI.</p>
 
   <p>Mi diverte prendere un problema che ho in ambulatorio e provare a risolverlo con un piccolo applicativo. La parte interessante viene quando devo usarlo io.</p>
   </>
